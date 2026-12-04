@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-loader data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="facebook-domain-verification" content="e59au97mdkcdeujxgss4q535uqdoif">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../assets/js/idioma.js?v=fc73e207"></script>
+  <title>Lipy Games — モバイルゲームスタジオ</title>
+  <meta name="description" content="Lipy Gamesはブラジルのモバイルゲームスタジオです。Quiver: Arrow Puzzle、This Level Hates You、Nitrovenant 2、SWARMORIA、LEGIONTIDE、Hoparade、Villadashを制作。思い出に残るひとときのためのゲームです。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="canonical" href="https://studio.lipygame.com/ja/">
+  <link rel="alternate" hreflang="en" href="https://studio.lipygame.com/">
+  <link rel="alternate" hreflang="pt" href="https://studio.lipygame.com/pt/">
+  <link rel="alternate" hreflang="es" href="https://studio.lipygame.com/es/">
+  <link rel="alternate" hreflang="hi" href="https://studio.lipygame.com/hi/">
+  <link rel="alternate" hreflang="ja" href="https://studio.lipygame.com/ja/">
+  <link rel="alternate" hreflang="ar" href="https://studio.lipygame.com/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://studio.lipygame.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://studio.lipygame.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lipy Games">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Lipy Games — 世界はポーズ。あなたはプレイ。">
+  <meta property="og:description" content="ブラジルのモバイルゲームスタジオです。8つのユニバース、644ステージ、6言語。">
+  <meta property="og:url" content="https://studio.lipygame.com/ja/">
+  <meta property="og:image" content="https://lipygame.com/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&family=Geist:wght@300..700&family=Unbounded:wght@300..800&family=M+PLUS+1p:wght@700;800&family=Noto+Sans+JP:wght@400..700&display=swap">
+  <link rel="preload" as="image" href="../assets/media/video/hero-poster-movel.webp" media="(max-width: 599px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/media/video/hero-poster.webp" media="(min-width: 600px)" fetchpriority="high">
+  <link rel="stylesheet" href="../assets/css/lipy.css?v=c2430f99">
+  <link rel="stylesheet" href="../assets/css/home.css?v=be935786">
+  <script>
+    /* antes da 1ª pintura: liga o JS, decide pré-carregador / véu de chegada */
+    (function (h) {
+      h.className = h.className.replace('no-js', 'js');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('rm'); return; }
+        var s = sessionStorage, v = s.getItem('lipy:veil');
+        if (v) { var o = JSON.parse(v); h.classList.add('is-entering'); h.style.setProperty('--vc1', o.c1); h.style.setProperty('--vc2', o.c2); }
+        else if (h.hasAttribute('data-loader') && !s.getItem('lipy:visto')) h.classList.add('is-loading');
+      } catch (e) {}
+      setTimeout(function () { if (!window.Lipy || !window.Lipy.isReady) h.classList.remove('is-loading', 'is-entering'); }, 9000);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Lipy Games",
+    "legalName": "Lipy Serviços Digitais LTDA",
+    "taxID": "65.260.227/0001-11",
+    "url": "https://lipygame.com/",
+    "logo": "https://lipygame.com/icon-512.png",
+    "email": "bluetubeoficial@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+  }
+  </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="deac8e0b-6aac-49d6-945f-0a0c851fbf8a" data-domains="studio.lipygame.com" data-do-not-track="true" data-exclude-search="true"></script>
+</head>
+<body class="home">
+  <!-- pré-carregador (1ª visita da sessão) -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__curtain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 Q50 0 100 0 L100 0 L0 0Z"/></svg>
+    <div class="loader__core">
+      <div class="loader__ring"></div>
+      <div class="loader__glass glass"></div>
+      <img class="loader__mark" src="../assets/media/marca/emblema-sm.webp" width="320" height="278" alt="">
+    </div>
+    <div class="loader__count"><b>000</b><sup>%</sup></div>
+    <div class="loader__label">Lipy Games<br><b>体験をロード中</b></div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <!--#topo-->
+  <a class="skip" href="#conteudo">本文へスキップ</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cima" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play-store" viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#FBBC04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.8 0-2.3l-3.9-2.3Z"/><path fill="#4285F4" d="M3.6 22.2 13.8 12l3.4 3.4L5 22.3c-.5.3-1 .2-1.4-.1Z"/><path fill="#EA4335" d="M3.6 1.8c.4-.3.9-.4 1.4-.1l12.2 6.9-3.4 3.4L3.6 1.8Z"/></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- véu das transições entre páginas -->
+  <div class="veil" aria-hidden="true"><div class="veil__fill"></div><div class="veil__icon"><img alt=""></div></div>
+
+  <!-- navegação -->
+  <header class="nav" data-nav>
+    <div class="nav__bar glass">
+      <a class="nav__brand" href="index.html" aria-label="Lipy Games — ホーム"><img src="../assets/media/marca/logo-sm.webp" width="420" height="211" alt="Lipy Games"></a>
+      <nav class="nav__links" aria-label="メイン">
+        <span class="nav__blob" aria-hidden="true"></span>
+        <button type="button" data-mega aria-expanded="false" aria-controls="mega">ゲーム <svg aria-hidden="true"><use href="#i-baixo"/></svg></button>
+        <a href="https://lipygame.com/ja/hub/">Lipy Hub</a>
+        <a href="index.html#estudio">スタジオ</a>
+        <a href="index.html#como-criamos">ゲームづくり</a>
+        <a href="index.html#contato">お問い合わせ</a>
+      </nav>
+      <div class="nav__end">
+        <div class="idioma" data-idioma>
+          <button class="idioma__bt" type="button" aria-expanded="false" aria-controls="idiomas" aria-label="言語"><img class="idioma__flag" data-idioma-flag src="../assets/media/bandeiras/br.webp" width="64" height="64" alt=""><span class="idioma__atual" translate="no" data-idioma-atual>PT</span><svg class="idioma__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="idioma__lista glass" id="idiomas" translate="no">
+            <li><a href="../index.html" hreflang="en" lang="en" data-lang="en"><img src="../assets/media/bandeiras/us.webp" width="64" height="64" alt=""><span>English</span><b>EN</b></a></li>
+            <li><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><img src="../assets/media/bandeiras/br.webp" width="64" height="64" alt=""><span>Português</span><b>PT</b></a></li>
+            <li><a href="../es/index.html" hreflang="es" lang="es" data-lang="es"><img src="../assets/media/bandeiras/mx.webp" width="64" height="64" alt=""><span>Español</span><b>ES</b></a></li>
+            <li><a href="../hi/index.html" hreflang="hi" lang="hi" data-lang="hi"><img src="../assets/media/bandeiras/in.webp" width="64" height="64" alt=""><span>हिन्दी</span><b>HI</b></a></li>
+            <li><a href="../ja/index.html" hreflang="ja" lang="ja" data-lang="ja"><img src="../assets/media/bandeiras/jp.webp" width="64" height="64" alt=""><span>日本語</span><b>JA</b></a></li>
+            <li><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh"><img src="../assets/media/bandeiras/cn.webp" width="64" height="64" alt=""><span>简体中文</span><b>ZH</b></a></li>
+            <li><a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl" data-lang="ar"><img src="../assets/media/bandeiras/eg.webp" width="64" height="64" alt=""><span>العربية</span><b>AR</b></a></li>
+          </ul>
+        </div>
+        <a class="btn btn--warm btn--sm nav__cta" href="index.html#lista" data-magnetic="0.2">先行アクセス <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+        <button class="nav__burger glass glass--thin" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+      <div class="nav__progress" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="mega glass" id="mega">
+      <a class="mega__item" href="https://lipygame.com/ja/quiver.html" data-game="quiver" style="--c:#ff9a1a">
+        <img src="../assets/media/quiver/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>Quiver: Arrow Puzzle</b><small>矢印パズル</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy" style="--c:#2a6bff">
+        <img src="../assets/media/tlhy/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>This Level Hates You</b><small>ドッキリ系アクション</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro" style="--c:#ff3d1a">
+        <img src="../assets/media/nitro/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>Nitrovenant 2</b><small>車で駆けるアクション</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/swarmoria.html" data-game="swarm" style="--c:#2a7bff">
+        <img src="../assets/media/swarm/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>SWARMORIA</b><small>進化する群れ</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/legiontide.html" data-game="legion" style="--c:#ffc21a">
+        <img src="../assets/media/legion/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>LEGIONTIDE</b><small>ブラウザで軍団バトル</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/hoparade.html" data-game="hopa" style="--c:#ff9a3c">
+        <img src="../assets/media/hopa/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>Hoparade</b><small>ペット救出</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/villadash.html" data-game="villa" style="--c:#ffb43a">
+        <img src="../assets/media/villa/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>Villadash</b><small>村人を救出</small></span>
+      </a>
+      <a class="mega__item" href="https://lipygame.com/ja/kingmoon.html" data-game="king" style="--c:#ff9a5a">
+        <img src="../assets/media/king/icone-sm.webp" width="160" height="160" alt="">
+        <span><b>Kingmoon</b><small>惑星を自由に飛ぶ</small></span>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="メニュー">
+      <a href="index.html#universos">ゲーム</a>
+      <a href="https://lipygame.com/ja/hub/">Lipy Hub</a>
+      <a href="index.html#estudio">スタジオ</a>
+      <a href="index.html#como-criamos">ゲームづくり</a>
+      <a href="index.html#lista">先行アクセス</a>
+      <a href="index.html#contato">お問い合わせ</a>
+    </nav>
+    <div class="menu__games">
+      <a href="https://lipygame.com/ja/quiver.html" data-game="quiver"><img src="../assets/media/quiver/icone-sm.webp" width="160" height="160" alt="">Quiver</a>
+      <a href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy"><img src="../assets/media/tlhy/icone-sm.webp" width="160" height="160" alt="">This Level</a>
+      <a href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro"><img src="../assets/media/nitro/icone-sm.webp" width="160" height="160" alt="">Nitrovenant 2</a>
+      <a href="https://lipygame.com/ja/swarmoria.html" data-game="swarm"><img src="../assets/media/swarm/icone-sm.webp" width="160" height="160" alt="">SWARMORIA</a>
+      <a href="https://lipygame.com/ja/legiontide.html" data-game="legion"><img src="../assets/media/legion/icone-sm.webp" width="160" height="160" alt="">LEGIONTIDE</a>
+      <a href="https://lipygame.com/ja/hoparade.html" data-game="hopa"><img src="../assets/media/hopa/icone-sm.webp" width="160" height="160" alt="">Hoparade</a>
+      <a href="https://lipygame.com/ja/villadash.html" data-game="villa"><img src="../assets/media/villa/icone-sm.webp" width="160" height="160" alt="">Villadash</a>
+      <a href="https://lipygame.com/ja/kingmoon.html" data-game="king"><img src="../assets/media/king/icone-sm.webp" width="160" height="160" alt="">Kingmoon</a>
+    </div>
+    <ul class="menu__idiomas" translate="no" aria-label="Idioma">
+      <li><a href="../index.html" hreflang="en" lang="en" data-lang="en"><img src="../assets/media/bandeiras/us.webp" width="64" height="64" alt="">EN</a></li>
+      <li><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><img src="../assets/media/bandeiras/br.webp" width="64" height="64" alt="">PT</a></li>
+      <li><a href="../es/index.html" hreflang="es" lang="es" data-lang="es"><img src="../assets/media/bandeiras/mx.webp" width="64" height="64" alt="">ES</a></li>
+      <li><a href="../hi/index.html" hreflang="hi" lang="hi" data-lang="hi"><img src="../assets/media/bandeiras/in.webp" width="64" height="64" alt="">हिन्दी</a></li>
+      <li><a href="../ja/index.html" hreflang="ja" lang="ja" data-lang="ja"><img src="../assets/media/bandeiras/jp.webp" width="64" height="64" alt="">日本語</a></li>
+      <li><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh"><img src="../assets/media/bandeiras/cn.webp" width="64" height="64" alt="">中文</a></li>
+      <li><a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl" data-lang="ar"><img src="../assets/media/bandeiras/eg.webp" width="64" height="64" alt="">العربية</a></li>
+    </ul>
+    <p class="menu__legal">Lipy Serviços Digitais LTDA · CNPJ 65.260.227/0001-11</p>
+  </div>
+
+<!--/topo-->
+  <main id="conteudo">
+
+    <!-- ============ ABERTURA: o vídeo vira a tela de um celular ============ -->
+    <section class="stage" id="topo" aria-label="オープニング">
+      <div class="stage__sticky">
+        <div class="stage__amb" aria-hidden="true">
+          <div class="amb" data-amb="0" data-bg="../assets/media/quiver/fundo-menu.webp" style="--tint:rgba(255,140,20,.55)"></div>
+          <div class="amb" data-amb="1" data-bg="../assets/media/tlhy/fundo-grama.webp" style="--tint:rgba(40,110,255,.55)"></div>
+          <div class="amb" data-amb="2" data-bg="../assets/media/nitro/arte.webp" style="--tint:rgba(255,60,10,.55)"></div>
+          <div class="amb" data-amb="3" data-bg="../assets/media/swarm/fundo-fase.webp" style="--tint:rgba(60,120,255,.55)"></div>
+          <div class="amb" data-amb="4" data-bg="../assets/media/legion/capa.webp" style="--tint:rgba(255,170,30,.5)"></div>
+          <div class="amb" data-amb="5" data-bg="../assets/media/hopa/capa-fundo.webp" style="--tint:rgba(255,150,60,.5)"></div>
+          <div class="amb" data-amb="6" data-bg="../assets/media/villa/capa-fundo.webp" style="--tint:rgba(150,90,255,.45)"></div>
+          <div class="amb" data-amb="7" data-bg="../assets/media/king/capa-fundo.webp" style="--tint:rgba(255,154,90,.5)"></div>
+          <div class="stage__words">
+            <span data-word="0">QUIVER</span> <span data-word="1">HATES YOU</span> <span data-word="2">NITRO</span> <span data-word="3">SWARM</span> <span data-word="4">LEGION</span> <span data-word="5">HOPA</span> <span data-word="6">VILLA</span> <span data-word="7">KING</span>
+          </div>
+        </div>
+
+        <div class="stage__screen">
+          <video class="stage__video" muted loop playsinline autoplay preload="auto" data-poster="../assets/media/video/hero-poster.webp" data-poster-movel="../assets/media/video/hero-poster-movel.webp" aria-hidden="true" tabindex="-1"></video>
+          <script>
+            (function (v) {
+              var h = document.documentElement;
+              // celular (tela em pé, < 600 px): vídeo e capa recortados em pé, bem mais leves; tablet e computador: 1080p
+              var movel = innerWidth < 600;
+              var c = navigator.connection || {};
+              v.poster = v.getAttribute(movel ? 'data-poster-movel' : 'data-poster');
+              // "economia de dados" ou rede 2G/3G: fica só a capa, sem baixar vídeo
+              if (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')) { h.classList.add('sem-video'); v.removeAttribute('autoplay'); return; }
+              var poe = function () { v.src = (h.getAttribute('data-base') || '') + 'assets/media/video/' + (movel ? 'hero-movel.mp4' : 'hero-1080.mp4'); };
+              // o vídeo começa depois do essencial (estilos, scripts, fontes, imagens do topo): no 4G ele não disputa banda com a abertura
+              var quando = function () { if (document.readyState === 'complete') poe(); else addEventListener('load', poe, { once: true }); };
+              // enquanto a raiz descobre o idioma, nada de baixar vídeo numa página que pode ser trocada
+              if (h.classList.contains('is-detectando')) document.addEventListener('lipy:idioma', quando, { once: true });
+              else quando();
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.autoplay = false; }
+            })(document.currentScript.previousElementSibling);
+          </script>
+          <div class="stage__shade" aria-hidden="true"></div>
+          <div class="stage__apps" aria-hidden="true">
+            <img class="stage__app" data-app="0" src="../assets/media/quiver/tela-rush.webp" width="720" height="1279" alt="" loading="lazy" decoding="async">
+            <img class="stage__app" data-app="1" src="../assets/media/tlhy/ja/real-1.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+            <video class="stage__app" data-app="2" muted loop playsinline preload="none" poster="../assets/media/nitro/gameplay-poster.webp" src="../assets/media/nitro/gameplay.mp4" tabindex="-1"></video>
+            <img class="stage__app" data-app="3" src="../assets/media/swarm/tela-fase.webp" width="720" height="1279" alt="" loading="lazy" decoding="async">
+            <img class="stage__app" data-app="4" src="../assets/media/legion/ja/retrato.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+            <img class="stage__app" data-app="5" src="../assets/media/hopa/retrato.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+            <img class="stage__app stage__app--villa" data-app="6" src="../assets/media/villa/retrato.webp" width="720" height="1560" alt="" loading="lazy" decoding="async">
+            <img class="stage__app stage__app--king" data-app="7" src="../assets/media/king/retrato.webp" width="720" height="1560" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="stage__phone" aria-hidden="true"><i class="stage__island"></i><i class="stage__glare"></i></div>
+
+        <div class="hero">
+          <div class="wrap hero__inner">
+            <p class="eyebrow hero__eyebrow">Lipy Games · モバイルゲームスタジオ · ブラジル</p>
+            <h1 class="display hero__title">
+              <span class="hero__l">世界はポーズ。</span> <span class="hero__l">あなたは<em class="txt-warm">プレイ。</em></span>
+            </h1>
+            <p class="lead hero__lead">私たちがつくるのは、思い出になる数分間のためのゲームです。ソファで、バスで、行列に並びながら。そして寝る前の「あと1ステージだけ」のひとときに。</p>
+            <div class="hero__ctas">
+              <a class="btn btn--warm" href="#universos" data-magnetic>世界を探検する <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+              <a class="btn btn--glass glass glass--pill" href="#estudio" data-magnetic>スタジオを知る <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+            </div>
+          </div>
+
+          <ul class="hud" aria-hidden="true">
+            <li class="hud__chip" style="--x:63%;--y:16%"><span class="glass glass--pill"><i class="chip__dot chip__dot--live"></i>P1 · 準備OK</span></li>
+            <li class="hud__chip hud__chip--warm" style="--x:81%;--y:31%"><span class="glass glass--pill"><b>コンボ</b> ×4</span></li>
+            <li class="hud__chip" style="--x:72%;--y:69%"><span class="glass glass--pill"><i class="hud__heart">♥</i> ライフ+1</span></li>
+            <li class="hud__chip" style="--x:86%;--y:78%"><span class="glass glass--pill">ステージ <b>12</b></span></li>
+            <li class="hud__ring" style="--x:73%;--y:24%"><span></span></li>
+          </ul>
+
+          <div class="hero__foot wrap">
+            <span class="hero__scroll"><i class="hero__phone"><i></i></i>スクロールで入場</span>
+            <span class="hero__fim"><span class="hero__stats mono">08 ユニバース <i></i> 644 ステージ <i></i> 06 言語</span><button class="hero__pausa glass glass--pill" type="button" data-pausa aria-pressed="false"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="i-toca" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg><span>動画を一時停止</span></button></span>
+          </div>
+        </div>
+
+        <div class="caps">
+          <div class="cap cap--intro" data-cap="0">
+            <p class="cap__big h2">どんな大きな<br>体験も、<br><span class="txt-cool">6インチに収まる。</span></p>
+            <p class="cap__side lead">始まりは、ワンタップから。</p>
+          </div>
+          <div class="cap" data-cap="1">
+            <div class="cap__l">
+              <span class="cap__idx mono">01 — パズル</span>
+              <h2 class="cap__name">Quiver</h2>
+              <span class="cap__sub">Arrow Puzzle</span>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">正しいワンタップで、盤面がまるごと片づいていく快感。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/quiver.html" data-game="quiver">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="2">
+            <div class="cap__l">
+              <span class="cap__idx mono">02 — ジャンプアクション</span>
+              <h2 class="cap__name">This Level <br>Hates You</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">27回目にやられた人の、引きつった笑い。そして「もう一回」。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="3">
+            <div class="cap__l">
+              <span class="cap__idx mono">03 — アクション</span>
+              <h2 class="cap__name cap__name--nitro"><span>Nitro</span><span>venant 2</span></h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">親指をニトロに添えて、ゾンビの大群を突き抜けるアドレナリン。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="4">
+            <div class="cap__l">
+              <span class="cap__idx mono">04 — スウォーム</span>
+              <h2 class="cap__name cap__name--swarm">SWARMORIA</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">さっきまで手も足も出なかったものを、千体のロボットが数秒でバラバラにしていくゾクゾク感。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/swarmoria.html" data-game="swarm">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="5">
+            <div class="cap__l">
+              <span class="cap__idx mono">05 — 軍団</span>
+              <h2 class="cap__name cap__name--legion">LEGIONTIDE</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">ゲートひとつで軍団が倍増し、巨大ボスを飲み込む。その瞬間の高揚感。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/legiontide.html" data-game="legion">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="6">
+            <div class="cap__l">
+              <span class="cap__idx mono">06 — パレード</span>
+              <h2 class="cap__name cap__name--hopa">Hoparade</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">ペットの行列を引き連れて、ちょうどいいタイミングで道路を渡る。その快感がたまりません。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/hoparade.html" data-game="hopa">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="7">
+            <div class="cap__l">
+              <span class="cap__idx mono">07 — 救出</span>
+              <h2 class="cap__name cap__name--villa">Villadash</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">Morvaneが来る1秒前に、最後の村人を解き放つ。その瞬間の安堵。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/villadash.html" data-game="villa">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+          <div class="cap" data-cap="8">
+            <div class="cap__l">
+              <span class="cap__idx mono">08 — 制圧</span>
+              <h2 class="cap__name cap__name--king">Kingmoon</h2>
+            </div>
+            <div class="cap__r">
+              <p class="cap__line">敵の王国のど真ん中に降り立ち、自分の旗が掲げられるのを見届ける。その誇らしさを。</p>
+              <a class="link-arrow u-line" href="https://lipygame.com/ja/kingmoon.html" data-game="king">この世界へ <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <ol class="stage__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto section" aria-labelledby="manifesto-t">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--warm" id="manifesto-t">マニフェスト</p>
+        <p class="manifesto__txt" data-manifesto>私たちが売っているのはゲームではありません。世界が消えて、親指の一手が決まって、隣の誰かが<em>「ねえ、ちょっとやらせて？」</em>と言ってくる、あの1分間です。</p>
+        <div class="manifesto__sign" data-reveal>
+          <img src="../assets/media/marca/emblema.webp" width="600" height="522" alt="" loading="lazy">
+          <span class="mono">Lipy Games<br>ブラジルのモバイルゲームスタジオ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UNIVERSOS ============ -->
+    <section class="unis" id="universos" aria-labelledby="unis-t" tabindex="-1">
+      <div class="wrap unis__head">
+        <div>
+          <p class="eyebrow" data-reveal>Lipy の世界</p>
+          <h2 class="h1" id="unis-t" data-split>8つのユニバース。<br><span class="txt-cool">くり返しゼロ。</span></h2>
+        </div>
+        <p class="lead" data-reveal>Lipy のタイトルはどれも、独自のルールと独自のキャラクター、そしてそのゲームでしか味わえない感覚をもって生まれます。</p>
+      </div>
+
+      <div class="unis__list wrap">
+        <!-- Quiver -->
+        <article class="uni uni--quiver" data-vt-scope style="--c1:#ffb627;--c2:#ff6a00;--c3:#2a0f00">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/quiver/capa-fundo.webp" width="1200" height="586" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">01</span> <span class="chip glass glass--thin glass--pill">パズル</span> <span class="chip chip--line">Android</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/quiver.html" data-game="quiver" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="quiver" src="../assets/media/quiver/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">Quiver<small>Arrow Puzzle</small></h3>
+              <p class="uni__tag">矢印ひとつ。あいた道ひとつ。正しい順番を待つ盤面がひとつ。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>360</b><span>ステージ</span></li>
+                <li><b>8</b><span>ボス</span></li>
+                <li><b>2</b><span>モード</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/quiver.html" data-game="quiver" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="quiver" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--boss" data-depth="0.4" src="../assets/media/quiver/chefe-magumbi.webp" width="941" height="550" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><img src="../assets/media/quiver/tela-rush.webp" width="720" height="1279" alt="Quiver のラッシュモード画面：カラフルな矢印が並ぶ盤面" loading="lazy"><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+              <img class="fl fl--a1" data-depth="1" src="../assets/media/quiver/ui/seta-cima-azul.webp" width="145" height="147" alt="" loading="lazy">
+              <img class="fl fl--a2" data-depth="0.7" src="../assets/media/quiver/ui/seta-dir-verde.webp" width="147" height="147" alt="" loading="lazy">
+              <img class="fl fl--a3" data-depth="1.3" src="../assets/media/quiver/ui/seta-esq-amarela.webp" width="148" height="147" alt="" loading="lazy">
+              <img class="fl fl--a4" data-depth="0.9" src="../assets/media/quiver/ui/seta-baixo-rosa.webp" width="147" height="149" alt="" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <!-- This Level Hates You -->
+        <article class="uni uni--tlhy" data-vt-scope style="--c1:#43b0ff;--c2:#1f3fff;--c3:#040d33">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/tlhy/grafico.webp" width="1024" height="500" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">02</span> <span class="chip glass glass--thin glass--pill">ジャンプアクション</span> <span class="chip chip--line">Android</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="tlhy" src="../assets/media/tlhy/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">This Level<small>Hates You</small></h3>
+              <p class="uni__tag">出口はすぐそこ。なのに、ステージがたどり着かせてくれない。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>66</b><span>ステージ</span></li>
+                <li><b>3</b><span>ワールド</span></li>
+                <li><b>0</b><span>使い回しのワナ</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="tlhy" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--door" data-depth="0.35" src="../assets/media/tlhy/porta-monstro.webp" width="144" height="239" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><img src="../assets/media/tlhy/ja/real-2.webp" width="720" height="1280" alt="This Level Hates You の画面：やられたプレイヤーをことりがからかう" loading="lazy"><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+              <img class="fl fl--hero" data-depth="1.1" src="../assets/media/tlhy/g/heroi-panico.webp" width="300" height="300" alt="" loading="lazy">
+              <img class="fl fl--bird" data-depth="1.4" src="../assets/media/tlhy/passaro-a.webp" width="99" height="73" alt="" loading="lazy">
+              <img class="fl fl--ball" data-depth="0.8" src="../assets/media/tlhy/el-bola-espinhos.webp" width="400" height="395" alt="" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <!-- Nitrovenant -->
+        <article class="uni uni--nitro" data-vt-scope style="--c1:#ff8a1a;--c2:#e8220a;--c3:#1a0400">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/nitro/destaque.webp" width="1024" height="500" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">03</span> <span class="chip glass glass--thin glass--pill">アクション</span> <span class="chip chip--line">ブラウザ</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="nitro" src="../assets/media/nitro/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">Nitrovenant 2<small>車 vs ゾンビ</small></h3>
+              <p class="uni__tag">道は終わった。大群は終わらない。運転するのはあなた、撃つのは車。あとはニトロ次第。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>120</b><span>ステージ</span></li>
+                <li><b>12</b><span>台の車</span></li>
+                <li><b>4</b><span>ボス</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="nitro" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--poster" data-depth="0.3" src="../assets/media/nitro/arte.webp" width="1080" height="1080" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><video src="../assets/media/nitro/gameplay.mp4" poster="../assets/media/nitro/gameplay-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Nitrovenant 2のプレイ映像：車がニトロでゾンビの大群を突き抜け、砂漠のジャンプ台を飛び、ボスに挑む"></video><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+              <div class="fl fl--gauge glass glass--pill" data-depth="1.2"><span>NITRO</span><b>100%</b></div>
+              <img class="fl fl--logo" data-depth="0.9" src="../assets/media/nitro/logo.webp" width="900" height="167" alt="" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <!-- SWARMORIA -->
+        <article class="uni uni--swarm" data-vt-scope style="--c1:#5ff0ff;--c2:#2a7bff;--c3:#030a1e">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/swarm/fundo-abertura.webp" width="941" height="1672" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">04</span> <span class="chip glass glass--thin glass--pill">スウォーム</span> <span class="chip chip--line">Android</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/swarmoria.html" data-game="swarm" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="swarm" src="../assets/media/swarm/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">SWARMORIA<small>Consume &amp; Evolve</small></h3>
+              <p class="uni__tag">ロボット1体は無力。千体なら世界を喰らう。喰らい、増殖し、進化して、タイタンを倒せ。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>36</b><span>ステージ</span></li>
+                <li><b>3</b><span>タイタン</span></li>
+                <li><b>6</b><span>変異</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/swarmoria.html" data-game="swarm" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="swarm" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--titan" data-depth="0.3" src="../assets/media/swarm/titan.webp" width="537" height="746" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><img src="../assets/media/swarm/tela-fase.webp" width="720" height="1279" alt="SWARMORIA の画面：研究室を喰らう126体のロボットの群れ" loading="lazy"><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+              <img class="fl fl--core" data-depth="1.1" src="../assets/media/swarm/core-sm.webp" width="220" height="212" alt="" loading="lazy">
+              <img class="fl fl--cubo" data-depth="1.4" src="../assets/media/swarm/ic-matter.webp" width="160" height="181" alt="" loading="lazy">
+              <div class="fl fl--marcha" data-depth="0.8"><img src="../assets/media/swarm/3d-enxame-poster.webp" width="720" height="416" alt="" loading="lazy"><video data-alfa="../assets/media/swarm/3d-enxame.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LEGIONTIDE -->
+        <article class="uni uni--legion" data-vt-scope style="--c1:#ffd23f;--c2:#ff9a1a;--c3:#0a0d2c">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/legion/capa-fundo.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">05</span> <span class="chip glass glass--thin glass--pill">軍団</span> <span class="chip chip--line">ブラウザ</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/legiontide.html" data-game="legion" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="legion" src="../assets/media/legion/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">LEGIONTIDE<small>3D軍団バトル</small></h3>
+              <p class="uni__tag">兵士ひとりでは足りない。軍団は、波になる。ゲートを選び、最適な軍を編成し、巨大ボスを打ち倒せ。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>30</b><span>ステージ</span></li>
+                <li><b>6</b><span>ボス</span></li>
+                <li><b>5</b><span>兵種</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/legiontide.html" data-game="legion" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="legion" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--lt-arte" data-depth="0.3" src="../assets/media/legion/capa-vertical.webp" width="720" height="1279" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><img src="../assets/media/legion/ja/retrato.webp" width="720" height="1280" alt="LEGIONTIDE の画面：キノコの森を駆け抜ける軍団" loading="lazy"><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+              <img class="fl fl--lt-giant" data-depth="1.1" src="../assets/media/legion/ic-giant.webp" width="192" height="155" alt="" loading="lazy">
+              <img class="fl fl--lt-archer" data-depth="1.4" src="../assets/media/legion/ic-archer.webp" width="192" height="187" alt="" loading="lazy">
+              <img class="fl fl--lt-coin" data-depth="0.9" src="../assets/media/legion/ic-coin.webp" width="160" height="160" alt="" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <!-- HOPARADE -->
+        <article class="uni uni--hopa" data-vt-scope style="--c1:#ff9a3c;--c2:#7bd34a;--c3:#0c2a1a">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/hopa/capa-fundo.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">06</span> <span class="chip glass glass--thin glass--pill">パレード</span> <span class="chip chip--line">ブラウザ</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/hoparade.html" data-game="hopa" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="hopa" src="../assets/media/hopa/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">Hoparade<small>カジュアル3D</small></h3>
+              <p class="uni__tag">跳んで、助けて、みんなで帰ろう。ペットの行列を連れて、道路も線路も川も渡りきれ。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>5</b><span>ワールド</span></li>
+                <li><b>1</b><span>牧場</span></li>
+                <li><b>6</b><span>言語</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/hoparade.html" data-game="hopa" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="hopa" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--hp-arte" data-depth="0.3" src="../assets/media/hopa/capa-vertical.webp" width="720" height="1080" alt="" loading="lazy">
+              <div class="phone uni__phone" data-depth="0.15"><div class="phone__screen"><img src="../assets/media/hopa/retrato.webp" width="720" height="1280" alt="赤いマフラーのウサギ、Hoppyが、ペットの行列の先頭でジャンプしている" loading="lazy"><i class="phone__glare"></i></div><i class="phone__island"></i></div>
+            </div>
+          </div>
+        </article>
+        <!-- VILLADASH -->
+        <article class="uni uni--villa" data-vt-scope style="--c1:#ffb43a;--c2:#8fb0ff;--c3:#150f26">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/villa/capa-fundo.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">07</span> <span class="chip glass glass--thin glass--pill">アクション</span> <span class="chip chip--line">ブラウザ</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/villadash.html" data-game="villa" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="villa" src="../assets/media/villa/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">Villadash<small>3Dアクション</small></h3>
+              <p class="uni__tag">Morvaneより先に、村を救え。ヒーローを選び、手下を倒して、やつが来る前に村人を解き放て。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>7</b><span>村</span></li>
+                <li><b>3</b><span>ヒーロー</span></li>
+                <li><b>1</b><span>宿敵</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/villadash.html" data-game="villa" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                <a class="store store--mini" data-store="villa" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>近日公開</small><b>Google Play</b></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--vl-arte" data-depth="0.3" src="../assets/media/villa/capa-vertical.webp" width="720" height="1080" alt="" loading="lazy">
+              <div class="uni__tela" data-depth="0.15"><img src="../assets/media/villa/gameplay-poster.webp" width="960" height="540" alt="Villadashの画面：村の広場に立つ騎士Ronan。タイマー、スコア、ミニマップが表示されている" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+        <!-- KINGMOON -->
+        <article class="uni uni--king" data-vt-scope style="--c1:#ff9a5a;--c2:#35c8ff;--c3:#0d1630">
+          <div class="uni__bg" aria-hidden="true"><img src="../assets/media/king/capa-fundo.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+          <div class="uni__dim" aria-hidden="true"></div>
+          <div class="uni__grid">
+            <div class="uni__text">
+              <div class="uni__top">
+                <span class="uni__n mono">08</span> <span class="chip glass glass--thin glass--pill">アクション</span> <span class="chip chip--line">ブラウザ</span>
+              </div>
+              <a class="uni__id" href="https://lipygame.com/ja/kingmoon.html" data-game="king" data-cursor="入る" tabindex="-1" aria-hidden="true">
+                <img class="uni__icon" data-vt="king" src="../assets/media/king/icone.webp" width="512" height="512" alt="" loading="lazy">
+              </a>
+              <h3 class="uni__name">Kingmoon<small>3Dアクション</small></h3>
+              <p class="uni__tag">住めなかった惑星を自由に飛び、旗を立て、ロボットとエイリアンの王国を奪い取れ。目指すは「王の月」。</p>
+              <ul class="uni__facts glass glass--dark">
+                <li><b>25</b><span>ミッション</span></li>
+                <li><b>5</b><span>星系</span></li>
+                <li><b>5</b><span>ボス</span></li>
+              </ul>
+              <div class="uni__ctas">
+                <a class="btn btn--warm" href="https://lipygame.com/ja/kingmoon.html" data-game="king" data-magnetic>この世界へ <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+              </div>
+            </div>
+            <div class="uni__visual" data-float>
+              <img class="fl fl--km-arte" data-depth="0.3" src="../assets/media/king/capa-vertical.webp" width="720" height="1080" alt="" loading="lazy">
+              <div class="uni__tela" data-depth="0.15"><img src="../assets/media/king/tela-capital-veyra.webp" width="1280" height="720" alt="Kingmoonの画面：機体が王国の首都の上空を飛び、レーダー、速度、ニトロが表示されている" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ BIBLIOTECA (parede de telas) ============ -->
+    <section class="wall" aria-labelledby="wall-t">
+      <div class="wall__plane" aria-hidden="true">
+        <div class="wall__row">
+          <img src="../assets/media/quiver/tela-rush.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/en/poster-3.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/ja/tela-1.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/swarm/ja/loja-1.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/quiver/tela-magumbi.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/legion/ja/retrato.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/tlhy/ja/real-2.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/nitro/tela-chuva.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-natal.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/swarm/tela-boss.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/tela-magma.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/ja/tela-2.webp" alt="" loading="lazy" width="540" height="960">
+        </div>
+        <div class="wall__row">
+          <img src="../assets/media/tlhy/en/poster-4.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/ja/tela-3.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-nevambi.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/swarm/tela-fase.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/ja/real-4.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/nitro/ja/tela-4.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/legion/ja/retrato-2.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/villa/capa-vertical.webp" alt="" loading="lazy" width="720" height="1080"><img src="../assets/media/quiver/tela-halloween.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/tela-gelo.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/swarm/ja/loja-4.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/tela-deserto.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-mapa-rush.webp" alt="" loading="lazy" width="720" height="1276">
+        </div>
+        <div class="wall__row">
+          <img src="../assets/media/nitro/tela-inferno.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-angembi.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/en/poster-5.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/swarm/ja/loja-5.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/legion/capa-vertical.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/tela-neve.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-mapa-classic.webp" alt="" loading="lazy" width="720" height="1276"><img src="../assets/media/tlhy/ja/real-5.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/nitro/tela-cidade.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/swarm/tela-menu.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/quiver/tela-pascoa.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/mapa-grama.webp" alt="" loading="lazy" width="720" height="1279">
+        </div>
+        <div class="wall__row">
+          <img src="../assets/media/quiver/tela-egimbi.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/en/poster-6.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/ja/tela-5.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/swarm/ja/loja-3.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/quiver/tela-patrick.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/legion/ja/retrato-3.webp" alt="" loading="lazy" width="720" height="1280"><img src="../assets/media/tlhy/tela-grama.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/tela-campo.webp" alt="" loading="lazy" width="540" height="960"><img src="../assets/media/quiver/tela-menu.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/swarm/tela-abertura.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/tlhy/en/poster-7.webp" alt="" loading="lazy" width="720" height="1279"><img src="../assets/media/nitro/tela-chefe.webp" alt="" loading="lazy" width="540" height="960">
+        </div>
+      </div>
+      <div class="wall__fade" aria-hidden="true"></div>
+      <div class="wall__card glass" data-lens="aro:30,escala:60,blur:8">
+        <p class="eyebrow">ライブラリ</p>
+        <p class="wall__num"><span data-count="644">644</span></p>
+        <h2 class="h3" id="wall-t">時間を忘れるほどのステージとミッション。</h2>
+        <p class="wall__split mono"><span>360 · Quiver</span><span>66 · This Level Hates You</span><span>120 · Nitrovenant 2</span><span>36 · SWARMORIA</span><span>30 · LEGIONTIDE</span><span>5 · Hoparade</span><span>7 · Villadash</span><span>25 · Kingmoon</span></p>
+      </div>
+    </section>
+
+    <!-- ============ O ESTÚDIO ============ -->
+    <section class="studio section" id="estudio" aria-labelledby="estudio-t" tabindex="-1">
+      <div class="wrap studio__grid">
+        <div class="studio__text">
+          <p class="eyebrow" data-reveal>スタジオ</p>
+          <h2 class="h1" id="estudio-t" data-split>私たちは<br><span class="txt-brand">Lipy Games。</span></h2>
+          <p class="lead" data-reveal>ブラジルのモバイルゲームスタジオです。あえて小さく、根っからのこだわり派。どのステージも、ずっと前からそこにあったと思えるまで、設計し、テストし、磨き上げます。</p>
+          <p class="studio__p" data-reveal>いいスマホゲームは、3秒でわかって、何年も記憶に残る。私たちはそう信じています。だから最初に考えるのは「感覚」です。ドキッとする瞬間、笑い、「おしい！」。コードの1行目を書くのは、そのあとです。</p>
+        </div>
+        <div class="studio__stats">
+          <div class="stat glass" data-reveal="scale"><b data-count="8" data-pad="2">08</b><span>オリジナルの<br>ユニバース</span></div>
+          <div class="stat glass" data-reveal="scale"><b data-count="644">644</b><span>本格的なステージと<br>ミッション</span></div>
+          <div class="stat glass" data-reveal="scale"><b data-count="6" data-pad="2">06</b><span>Lipy 品質の<br>対応言語</span></div>
+          <div class="stat glass" data-reveal="scale"><b>100<small>%</small></b><span>オフラインで<br>遊べる</span></div>
+        </div>
+      </div>
+
+      <div class="wrap principles">
+        <article class="pr glass" data-reveal>
+          <svg class="pr__ic draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="15" pathLength="1"/><path d="M24 27V18M20 6h8M24 6v6M36 14l3-3" pathLength="1"/></svg>
+          <h3 class="h3">3秒で<br>わかる</h3>
+          <p>説明書が必要なら、まだ完成ではありません。遊び方は、最初のステージが遊びながら教えてくれます。</p>
+        </article>
+        <article class="pr glass" data-reveal>
+          <svg class="pr__ic draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v11c0 10-7 18-16 21C15 40 8 32 8 22V11l16-6Z" pathLength="1"/><path d="M17 24l5 5 10-11" pathLength="1"/></svg>
+          <h3 class="h3">手ごわく、<br>でもフェアに</h3>
+          <p>運まかせのごまかしはナシ。ゲームがイジワルなことはあっても、ズルは絶対にしません。</p>
+        </article>
+        <article class="pr glass" data-reveal>
+          <svg class="pr__ic draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5" pathLength="1"/><path d="M21 38h6M8 16c-2 3-2 7 0 10M40 16c2 3 2 7 0 10" pathLength="1"/></svg>
+          <h3 class="h3">どんなポケットにも<br>収まる</h3>
+          <p>軽くて速くて、オフラインでも遊べます。地下鉄でも、飛行機でも、電波がまったくなくても。</p>
+        </article>
+        <article class="pr glass" data-reveal>
+          <svg class="pr__ic draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" pathLength="1"/><path d="M17 28c2 3 4 4 7 4s5-1 7-4M18 19h.01M30 19h.01M36 6l2-4M42 12l4-2" pathLength="1"/></svg>
+          <h3 class="h3">ピクセル1つにも<br>魂を</h3>
+          <p>挑発してくるボス、毒舌なことり、名前のある車。どんな細部にも個性があります。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ COMO CRIAMOS (rolagem horizontal) ============ -->
+    <section class="process" id="como-criamos" aria-labelledby="proc-t" tabindex="-1">
+      <div class="process__pin">
+        <div class="wrap process__head">
+          <p class="eyebrow eyebrow--warm">ゲームづくり</p>
+          <h2 class="h1" id="proc-t">落書きから、<br>あなたの<span class="txt-warm">ポケットへ。</span></h2>
+        </div>
+        <div class="process__track">
+          <article class="step glass">
+            <span class="step__n">01</span>
+            <svg class="step__ic draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3L9 27h13l-3 18 20-26H26l1-16Z" pathLength="1"/></svg>
+            <h3 class="h3">ひらめき</h3>
+            <p>すべては「もしステージがキミを嫌っていたら？」のようなひとことから始まります。思わずニヤリとしたら、プロトタイプ決定です。</p>
+            <span class="chip chip--line">ひとこと · ひとつの感覚</span>
+          </article>
+          <article class="step glass">
+            <span class="step__n">02</span>
+            <svg class="step__ic draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="16" height="16" rx="3" pathLength="1"/><rect x="27" y="5" width="16" height="16" rx="3" pathLength="1"/><rect x="5" y="27" width="16" height="16" rx="3" pathLength="1"/><path d="M35 27v16M27 35h16" pathLength="1"/></svg>
+            <h3 class="h3">プロトタイプ</h3>
+            <p>数日で、アイデアを遊べる形にします。灰色の四角だけで面白くないなら、どんなアートでも救えません。</p>
+            <span class="chip chip--line">数日でプレイ可能に</span>
+          </article>
+          <article class="step glass">
+            <span class="step__n">03</span>
+            <svg class="step__ic draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C13 4 4 12 4 22c0 7 5 10 10 8 3-1 5 1 5 4 0 4 3 6 6 6 11 0 19-8 19-18S35 4 24 4Z" pathLength="1"/><circle cx="14" cy="19" r="2.5" pathLength="1"/><circle cx="24" cy="13" r="2.5" pathLength="1"/><circle cx="34" cy="19" r="2.5" pathLength="1"/></svg>
+            <h3 class="h3">アート &amp; 魂</h3>
+            <p>キャラクター、背景、サウンドトラック、そしてジョーク。ここでゲームに顔と声、そしてお国なまりが宿ります。</p>
+            <span class="chip chip--line">ボスにもセリフあり</span>
+          </article>
+          <article class="step glass">
+            <span class="step__n">04</span>
+            <svg class="step__ic draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="14" width="30" height="24" rx="6" pathLength="1"/><path d="M24 14V7M20 5h8M17 25h.01M31 25h.01M18 32h12M4 22v8M44 22v8" pathLength="1"/></svg>
+            <h3 class="h3">鬼テスト</h3>
+            <p>あなたより先に、ロボットが遊びます。何千回ものプレイをシミュレーションして制限時間を1つずつ調整し、どのステージにも必ず出口があることを確かめます。</p>
+            <span class="chip chip--line">1本で1,200回以上のテスト</span>
+          </article>
+          <article class="step glass">
+            <span class="step__n">05</span>
+            <svg class="step__ic draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" pathLength="1"/><path d="M5 24h38M24 5c6 6 8 12 8 19s-2 13-8 19c-6-6-8-12-8-19s2-13 8-19Z" pathLength="1"/></svg>
+            <h3 class="h3">世界へ</h3>
+            <p>6言語に翻訳し、テキストを1つずつ見直して、ブラジルから日本までのプレイヤーに届けます。</p>
+            <span class="chip chip--line">pt · en · es · hi · ja · ar</span>
+          </article>
+          <div class="process__end" aria-hidden="true"><img src="../assets/media/marca/emblema.webp" width="600" height="522" alt="" loading="lazy"></div>
+        </div>
+        <div class="process__bar wrap" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ IDIOMAS ============ -->
+    <section class="langs" aria-label="言語とテクノロジー">
+      <div class="marquee langs__band" data-marquee="-1" data-speed="70" aria-hidden="true">
+        <div class="marquee__track"><span>Jogar</span><i>✦</i><span>Play</span><i>✦</i><span>Jugar</span><i>✦</i><span lang="hi">खेलो</span><i>✦</i><span lang="ja">プレイ</span><i>✦</i><span lang="ar">العب</span><i>✦</i></div>
+      </div>
+      <div class="marquee langs__band langs__band--2" data-marquee="1" data-speed="50" aria-hidden="true">
+        <div class="marquee__track"><span>オフライン</span><i>●</i><span>自社製 WebGL エンジン</span><i>●</i><span>Godot 4</span><i>●</i><span>Google Play ゲーム</span><i>●</i><span>振動フィードバック</span><i>●</i><span>クラウドセーブ</span><i>●</i></div>
+      </div>
+      <p class="sr-only">私たちのゲームは最大6言語（ポルトガル語、英語、スペイン語、ヒンディー語、日本語、アラビア語）に対応し、インターネットなしで遊べて、進行状況は Google Play ゲームのアカウントに保存されます。</p>
+    </section>
+
+    <!-- ============ LISTA LIPY: acesso antecipado ============ -->
+    <section class="vip section" id="lista" aria-labelledby="lista-t" tabindex="-1">
+      <div class="wrap vip__grid">
+        <div class="vip__body">
+          <p class="eyebrow eyebrow--warm" data-reveal>Lista Lipy · 先行アクセス</p>
+          <h2 class="h1" id="lista-t" data-split>遊ぼう、<br><span class="txt-warm">誰よりも先に。</span></h2>
+          <p class="lead" data-reveal>ベータテストへの招待、リリース当日のお知らせ、そして時間をかける価値のあるアップデート情報。スパムはなし。届くのは、遊べるものだけです。</p>
+          <ul class="vip__perks" data-reveal>
+            <li><svg class="draw" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5" pathLength="1"/><path d="M11.5 11.5 21 2M17 6l3 3M15 8l2 2" pathLength="1"/></svg><span><b>ベータの鍵</b>ストア公開前にテストプレイ</span></li>
+            <li><svg class="draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8Z" pathLength="1"/><path d="M10 21a2 2 0 0 0 4 0" pathLength="1"/></svg><span><b>当日のお知らせ</b>リリースの瞬間にわかる</span></li>
+            <li><svg class="draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" pathLength="1"/></svg><span><b>最新情報</b>ステージ、イベント、舞台裏</span></li>
+          </ul>
+
+          <form class="signup" method="post" data-signup data-origem="home" novalidate>
+            <fieldset>
+              <legend>受け取りたいもの</legend>
+              <div class="tog-list">
+                <label class="tog"><input type="checkbox" name="i" value="beta" checked><span class="tog__ui glass"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 9.5l3 3 6-7"/></svg>ベータテスト</span></label>
+                <label class="tog"><input type="checkbox" name="i" value="lancamentos" checked><span class="tog__ui glass"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 9.5l3 3 6-7"/></svg>リリース情報</span></label>
+                <label class="tog"><input type="checkbox" name="i" value="atualizacoes" checked><span class="tog__ui glass"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 9.5l3 3 6-7"/></svg>アップデート</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>最初に遊びたい世界は？<small>（任意）</small></legend>
+              <div class="gtog-list">
+                <label class="gtog"><input type="checkbox" name="j" value="quiver"><img src="../assets/media/quiver/icone.webp" width="512" height="512" alt="" loading="lazy">Quiver</label>
+                <label class="gtog"><input type="checkbox" name="j" value="tlhy"><img src="../assets/media/tlhy/icone.webp" width="512" height="512" alt="" loading="lazy">This Level Hates You</label>
+                <label class="gtog"><input type="checkbox" name="j" value="nitro"><img src="../assets/media/nitro/icone.webp" width="512" height="512" alt="" loading="lazy">Nitrovenant 2</label>
+                <label class="gtog"><input type="checkbox" name="j" value="swarm"><img src="../assets/media/swarm/icone.webp" width="512" height="512" alt="" loading="lazy">SWARMORIA</label>
+                <label class="gtog"><input type="checkbox" name="j" value="legion"><img src="../assets/media/legion/icone.webp" width="512" height="512" alt="" loading="lazy">LEGIONTIDE</label>
+                <label class="gtog"><input type="checkbox" name="j" value="hopa"><img src="../assets/media/hopa/icone.webp" width="512" height="512" alt="" loading="lazy">Hoparade</label>
+                <label class="gtog"><input type="checkbox" name="j" value="villa"><img src="../assets/media/villa/icone.webp" width="512" height="512" alt="" loading="lazy">Villadash</label>
+              </div>
+            </fieldset>
+            <div class="signup__field glass">
+              <label class="sr-only" for="email-lista">メールアドレス</label>
+              <input id="email-lista" type="email" name="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required>
+              <input class="signup__hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn--warm" type="submit" data-magnetic="0.15">リストに登録 <span class="btn__ic"><svg class="i-seta" aria-hidden="true"><use href="#i-seta"/></svg><i class="i-load" aria-hidden="true"></i></span></button>
+            </div>
+            <p class="signup__msg" role="status" aria-live="polite"></p>
+            <p class="signup__legal">登録すると、テスト・リリース・最新情報に関する Lipy Games からのメールの受信に同意したことになります。配信停止はいつでもできます。データを保管するのは Lipy だけです。詳しくは<a href="https://lipygame.com/ja/privacidade.html">プライバシーポリシー</a>をご覧ください。</p>
+            <div class="signup__ok" hidden tabindex="-1">
+              <svg class="signup__check draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="1"/><path d="M20 33l8 8 16-18" pathLength="1"/></svg>
+              <b>リストに登録しました！</b>
+              <p>ベータテストの招待とリリースのお知らせは <span data-ok-email></span> に届きます。</p>
+              <button type="button" data-signup-outro>別のメールアドレスを登録</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="vip__art" data-reveal="scale">
+          <div class="vip__halo" aria-hidden="true"></div>
+          <div class="pass glass" data-tilt="9" aria-label="Lipy Pass：先行アクセスパス" role="img">
+            <div class="pass__foil" aria-hidden="true"></div>
+            <div class="pass__top"><img src="../assets/media/marca/emblema-sm.webp" width="320" height="278" alt=""><span class="mono">LIPY PASS</span><span class="pass__tag">BETA</span></div>
+            <p class="pass__title">先行<br>アクセス</p>
+            <div class="pass__games">
+              <img src="../assets/media/quiver/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/tlhy/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/nitro/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/swarm/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/legion/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/hopa/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/villa/icone.webp" width="512" height="512" alt="" loading="lazy">
+              <img src="../assets/media/king/icone.webp" width="512" height="512" alt="" loading="lazy">
+            </div>
+            <div class="pass__row">
+              <div><small>所有者</small><b data-pass-nome>あなた？</b></div>
+              <div><small>ランク</small><b>VIP</b></div>
+              <div><small>有効期限</small><b>無期限</b></div>
+            </div>
+            <div class="pass__cut" aria-hidden="true"></div>
+            <div class="pass__bottom"><svg class="pass__bar" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"></svg><span class="mono">LIPY-BETA<br>2026</span></div>
+            <div class="pass__stamp" aria-hidden="true">有効化済</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="contact section" id="contato" aria-labelledby="contato-t" tabindex="-1">
+      <div class="wrap">
+        <div class="contact__card glass" data-lens="aro:34,escala:70,blur:10">
+          <div class="contact__glow" aria-hidden="true"></div>
+          <p class="eyebrow">Lipy に連絡</p>
+          <h2 class="h1" id="contato-t" data-split>アイデア、<br>提携のお話、<br>それとも<span class="txt-warm">取材？</span></h2>
+          <p class="lead">パブリッシング、提携、プレス、ゲームのサポートなど、お気軽にご連絡ください。メッセージはすべて、スタッフが1通ずつ読んでいます。</p>
+          <div class="contact__mail">
+            <a class="btn btn--warm contact__btn" href="mailto:bluetubeoficial@gmail.com?subject=Contato%20pelo%20site%20da%20Lipy%20Games" data-magnetic>Lipy にメールする <span class="btn__ic"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+            <button class="contact__copy glass glass--pill" type="button" data-copy="bluetubeoficial@gmail.com" data-cursor="コピー"><svg aria-hidden="true"><use href="#i-copia"/></svg><span>bluetubeoficial@gmail.com</span></button>
+          </div>
+          <ul class="contact__routes">
+            <li><a href="mailto:bluetubeoficial@gmail.com?subject=Parceria%20%2F%20publica%C3%A7%C3%A3o%20%E2%80%94%20Lipy%20Games" class="route"><b>提携 &amp; パブリッシング</b><span>配信、共同制作、ブランドコラボ</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+            <li><a href="mailto:bluetubeoficial@gmail.com?subject=Imprensa%20%E2%80%94%20Lipy%20Games" class="route"><b>プレス</b><span>取材、インタビュー、プレス素材</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+            <li><a href="mailto:bluetubeoficial@gmail.com?subject=Suporte%20ao%20jogador%20%E2%80%94%20Lipy%20Games" class="route"><b>プレイヤーサポート</b><span>購入、進行状況、データ削除</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--#rodape-->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div class="foot__brand">
+          <img src="../assets/media/marca/logo.webp" width="1200" height="603" alt="Lipy Games" loading="lazy">
+          <p>ブラジルのモバイルゲームスタジオ。思い出になる数分間のために。</p>
+        </div>
+        <div class="foot__col">
+          <h4>ゲームの世界</h4>
+          <ul>
+            <li><a href="https://lipygame.com/ja/quiver.html" data-game="quiver">Quiver: Arrow Puzzle</a></li>
+            <li><a href="https://lipygame.com/ja/this-level-hates-you.html" data-game="tlhy">This Level Hates You</a></li>
+            <li><a href="https://lipygame.com/ja/nitrovenant.html" data-game="nitro">Nitrovenant 2</a></li>
+            <li><a href="https://lipygame.com/ja/swarmoria.html" data-game="swarm">SWARMORIA</a></li>
+            <li><a href="https://lipygame.com/ja/legiontide.html" data-game="legion">LEGIONTIDE</a></li>
+            <li><a href="https://lipygame.com/ja/hoparade.html" data-game="hopa">Hoparade</a></li>
+            <li><a href="https://lipygame.com/ja/villadash.html" data-game="villa">Villadash</a></li>
+            <li><a href="https://lipygame.com/ja/kingmoon.html" data-game="king">Kingmoon</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h4>スタジオ</h4>
+          <ul>
+            <li><a href="index.html#estudio">Lipy について</a></li>
+            <li><a href="/downloads/">ゲームをダウンロード</a></li>
+            <li><a href="index.html#como-criamos">ゲームづくり</a></li>
+            <li><a href="https://lipygame.com/ja/hub/">Lipy Hub</a></li>
+            <li><a href="index.html#lista">Lista Lipy（先行アクセス）</a></li>
+            <li><a href="index.html#contato">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h4>プライバシー</h4>
+          <ul>
+            <li><a href="https://lipygame.com/ja/privacidade.html">サイトと Lista Lipy</a></li>
+            <li><a href="https://lipygames-lgtm.github.io/nitrovenant-site/quiver/" target="_blank" rel="noopener">Quiver</a></li>
+            <li><a href="https://lipygames-lgtm.github.io/nitrovenant-site/" target="_blank" rel="noopener">Nitrovenant</a></li>
+            <li><a href="https://lipygames-lgtm.github.io/nitrovenant-site/quiver/excluir-conta.html" target="_blank" rel="noopener">Quiver のアカウント削除</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot__word" aria-hidden="true"><span>LIPY GAMES</span><span>LIPY GAMES</span></p>
+      <div class="foot__legal">
+        <p>© <span data-year>2026</span> <strong>Lipy Games</strong> — <strong>Lipy Serviços Digitais LTDA</strong> のブランド · CNPJ 65.260.227/0001-11</p>
+        <p>ブラジル生まれ · Google Play は Google LLC の商標です。</p>
+        <button class="foot__up glass" type="button" data-top aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#i-cima"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+<!--/rodape-->
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/SplitText.min.js"></script>
+  <script src="../assets/vendor/CustomEase.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../assets/js/textos/ja.js?v=d5dfcf6d"></script>
+  <script src="../assets/js/lipy.js?v=02c4c5b9"></script>
+  <script src="../assets/js/home.js?v=3322d279"></script>
+</body>
+</html>
