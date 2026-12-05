@@ -947,7 +947,8 @@
     }
     // aviso: esta página está num idioma, a pessoa prefere outro (escolha dela > país do IP > aparelho).
     // Uma vez por visita; fechar não muda a escolha guardada.
-    if (store.get('lipy:sugeriu')) return;
+    // robôs (navigator.webdriver) não veem o aviso (05/12/2026, mesma regra da faixa do Hub)
+    if (store.get('lipy:sugeriu') || navigator.webdriver) return;
     Lipy.onReady(function () {
       setTimeout(function () {
         var LI = W.LipyIdioma;
@@ -968,6 +969,13 @@
         ir.setAttribute('href', destino(pref));
         ir.setAttribute('hreflang', pref);
         ir.addEventListener('click', function () { escolhe(pref); });
+        // medição (Umami, 05/12/2026; mesmos nomes da faixa do Hub): visto aqui; aceito pelo data-umami-event do link
+        // (o Umami envia antes de trocar de página)
+        ir.setAttribute('data-umami-event', 'idioma_aceito');
+        ir.setAttribute('data-umami-event-from_lang', LANG);
+        ir.setAttribute('data-umami-event-to_lang', pref);
+        ir.setAttribute('data-umami-event-pair', LANG + '→' + pref);
+        try { if (W.umami && typeof W.umami.track === 'function') W.umami.track('idioma_sugerido', { from_lang: LANG, to_lang: pref, pair: LANG + '→' + pref, where: 'estudio' }); } catch (e) { /* sem contador */ }
         var x = $('.sugere__x', el);
         x.setAttribute('aria-label', s[2]);
         x.addEventListener('click', function () {

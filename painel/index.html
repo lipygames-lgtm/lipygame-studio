@@ -172,6 +172,22 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       <div class="bloco glass"><h3>Países</h3><p class="aj">Jogadores, quanto carregou e o tempo de carga.</p><div class="lista" id="paises"></div><h3 style="margin-top:18px">Aparelhos</h3><div class="lista" id="aparelhos"></div></div>
     </div>
   </section>
+
+  <!-- LIPY SCORE (Fase 1, 05/12/2026): vitrine dinâmica e medição da vitrine (servidor/lipy-score.sql). Fica escondida
+       até o banco responder (antes de aplicar o SQL, nada aparece). -->
+  <section aria-labelledby="t-score" id="sec-score" hidden>
+    <h2 class="pn__rotulo" id="t-score">Lipy Score (Fase 1) · vitrine</h2>
+    <div class="pn__ctrl" style="justify-content:flex-start;margin:0 0 10px"><span class="aj" id="score-estado" style="margin-right:8px"></span>
+      <button type="button" data-ap="todos" aria-pressed="true">Todos</button><button type="button" data-ap="celular" aria-pressed="false">Celular</button><button type="button" data-ap="computador" aria-pressed="false">Computador</button></div>
+    <div class="duas">
+      <div class="bloco glass"><h3>Funil por jogo</h3><p class="aj">Últimos 28 dias. Impressão = cartão 50%+ na tela por 1 s · clique = foi à página do jogo · abriu, carregou, 30 s+ e voltou = sessões que vieram da vitrine. "pouca amostra" = menos de 200 impressões: não concluir nada.</p><div class="rolar"><table id="t-score-funil"></table></div></div>
+      <div class="bloco glass"><h3>Por lugar e posição</h3><p class="aj">Quanto cada vaga é vista, clicada e vira jogo de verdade (início efetivo = carregou e jogou 30 s+). "desc." = impressões em vaga de descoberta.</p><div class="rolar"><table id="t-score-lugar"></table></div></div>
+    </div>
+    <div class="duas" style="margin-top:22px">
+      <div class="bloco glass"><h3>Nota experimental × classificação atual</h3><p class="aj">Fase 2 só PREPARADA: nada no site usa esta nota. Cada parte é um índice (1,00 = média do site); a conversão é comparada à média da própria posição. Pesos: conversão 35%, engajamento 30%, carga 15%, retorno 10%, aprovação 10%.</p><div class="rolar"><table id="t-score-exp"></table></div></div>
+      <div class="bloco glass"><h3>Histórico da classificação</h3><p class="aj">Lugar de cada jogo, um retrato por dia (23:55).</p><div class="rolar"><table id="t-score-hist"></table></div></div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -181,6 +197,15 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
     legiontide: { n: 'LEGIONTIDE', l: '/assets/media/legion/logo.webp', c: '#ffc21a' }, nitrovenant: { n: 'Nitrovenant', l: '/assets/media/nitro/logo.webp', c: '#ff7a1a' },
     quiver: { n: 'Quiver', l: '/assets/media/quiver/logo.webp', c: '#3ef08a' }, 'this-level-hates-you': { n: 'This Level Hates You', l: '/assets/media/tlhy/logo.webp', c: '#ff4d5e' }, swarmoria: { n: 'SWARMORIA', l: '/assets/media/swarm/logo.webp', c: '#2ad8ff' }
   };
+  // TODOS os jogos (05/12/2026): nome, cor e ícone vêm do índice público do Hub; jogo novo aparece sozinho, sem editar este arquivo.
+  // Os 5 acima mantêm o logo grande; os outros mostram o ícone + o nome. Sem internet/erro: segue com o que tem.
+  var JOGOS = fetch('https://lipygame.com/hub/busca.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+    (Array.isArray(lista) ? lista : []).forEach(function (x) {
+      var m = /(?:free-games|jogos-gratis)\/([\w-]+)\/$/.exec(x.u || ''); if (!m) return;
+      var g = G[m[1]] || (G[m[1]] = {});
+      if (!g.n) g.n = x.t; if (!g.c) g.c = x.c; if (!g.i && x.i) g.i = 'https://lipygame.com' + x.i;
+    });
+  }).catch(function () {});
   var PAIS = { BR: '🇧🇷 Brasil', MX: '🇲🇽 México', IN: '🇮🇳 Índia', EG: '🇪🇬 Egito', ID: '🇮🇩 Indonésia', US: '🇺🇸 EUA', AR: '🇦🇷 Argentina', PT: '🇵🇹 Portugal', ES: '🇪🇸 Espanha', JP: '🇯🇵 Japão', SA: '🇸🇦 Arábia Saudita', CO: '🇨🇴 Colômbia', PE: '🇵🇪 Peru', CL: '🇨🇱 Chile', NP: '🇳🇵 Nepal', PK: '🇵🇰 Paquistão', BD: '🇧🇩 Bangladesh', PH: '🇵🇭 Filipinas' };
   var $ = function (id) { return document.getElementById(id); };
   var n = function (x) { return (x || 0).toLocaleString('pt-BR'); };
@@ -205,7 +230,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
   } catch (e) {}
 
   function pede() {
-    return fetch(API + '/rest/v1/rpc/painel', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave, p_dias: dias }) }).then(function (r) { return r.json(); });
+    return JOGOS.then(function () { return fetch(API + '/rest/v1/rpc/painel', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave, p_dias: dias }) }).then(function (r) { return r.json(); }); });
   }
   function trava(erro) { $('painel').hidden = true; $('trava').hidden = false; $('trava-erro').hidden = !erro; }
   $('trava').addEventListener('submit', function (e) {
@@ -247,6 +272,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       if (!D) { try { localStorage.removeItem('lipy-painel'); } catch (e) {} chave = null; return trava(true); }
       $('trava').hidden = true; $('painel').hidden = false;
       desenha(D);
+      pedeScore();
       marcaNoBanco();
       $('vivo').classList.remove('parado');
       $('vivo-txt').textContent = 'ao vivo · ' + new Date(D.gerado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -337,6 +363,38 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       }).join('') || '<tr><td colspan="7">Sem dados.</td></tr>') + '</tbody>';
     $('paises').innerHTML = D.paises.map(function (p) { return '<div><span>' + esc(pais(p.pais)) + '</span><span>' + n(p.jogadores) + ' jog. · carregou ' + pct(p.carregaram, p.aberturas) + ' · carga ' + (p.carga_ms ? (p.carga_ms / 1000).toFixed(1).replace('.', ',') + ' s' : '—') + ' · ' + tempo(p.segundos) + '</span></div>'; }).join('') || '<p class="aj">Sem dados.</p>';
     $('aparelhos').innerHTML = D.aparelhos.map(function (a) { return '<div><span>' + esc(a.aparelho) + '</span><span>' + n(a.aberturas) + ' sessões · carregou ' + pct(a.carregaram, a.aberturas) + ' · ' + tempo(a.segundos) + '</span></div>'; }).join('') || '<p class="aj">Sem dados.</p>';
+  }
+
+  /* LIPY SCORE (Fase 1, 05/12/2026): public.painel_lipy_score (mesma chave). Muda no máximo de hora em hora: pede a cada 5 min. */
+  var SC = null, scAp = 'todos', scT = 0;
+  function pedeScore() {
+    if (!chave || Date.now() - scT < 300000) return;
+    scT = Date.now();
+    fetch(API + '/rest/v1/rpc/painel_lipy_score', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.config) { SC = j; desenhaScore(); } }).catch(function () {});
+  }
+  document.querySelectorAll('[data-ap]').forEach(function (b) {
+    b.addEventListener('click', function () { scAp = b.getAttribute('data-ap'); document.querySelectorAll('[data-ap]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); if (SC) desenhaScore(); });
+  });
+  function desenhaScore() {
+    var c = SC.config, doAp = function (l) { return (l || []).filter(function (x) { return x.aparelho === scAp; }); };
+    var pouca = function (x) { return x.amostra === 'ok' ? '' : ' <span class="pill mau">pouca amostra</span>'; };
+    var num = function (v, casas) { return v == null ? '—' : (+v).toLocaleString('pt-BR', { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); };
+    $('sec-score').hidden = false;
+    $('score-estado').textContent = 'Ordem dinâmica ' + (c.ligado ? 'LIGADA' : 'desligada') + ' · descoberta ' + (c.descoberta_ligada ? 'ligada' : 'desligada') + ' · medição ' + (c.medicao_ligada ? 'ligada' : 'desligada') +
+      ' · medindo desde ' + new Date(c.medindo_desde).toLocaleDateString('pt-BR');
+    $('t-score-funil').innerHTML = '<thead><tr><th class="esq">Jogo</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Abriu</th><th>Carregou</th><th>30 s+</th><th>Voltou</th></tr></thead><tbody>' +
+      (doAp(SC.funil).map(function (f) { return '<tr><td><span style="color:' + cor(f.jogo) + '">●</span> ' + esc(nome(f.jogo)) + pouca(f) + '</td><td>' + n(f.impressoes) + '</td><td>' + n(f.cliques) + '</td><td>' + (f.ctr_pct == null ? '—' : num(f.ctr_pct, 1) + '%') + '</td><td>' + n(f.aberturas) + '</td><td>' + n(f.carregou) + '</td><td>' + n(f.jogou_30s) + '</td><td>' + n(f.voltou) + '</td></tr>'; }).join('') || '<tr><td colspan="8">Sem dados ainda (medição nova).</td></tr>') + '</tbody>';
+    $('t-score-lugar').innerHTML = '<thead><tr><th class="esq">Lugar · posição</th><th>Impressões</th><th>desc.</th><th>Cliques</th><th>CTR</th><th>Abriu</th><th>Inícios</th><th>Conversão</th></tr></thead><tbody>' +
+      (doAp(SC.lugares).map(function (p) { return '<tr><td>' + esc(p.lugar) + ' · ' + esc(p.faixa_pos) + pouca(p) + '</td><td>' + n(p.impressoes) + '</td><td>' + n(p.imp_descoberta) + '</td><td>' + n(p.cliques) + '</td><td>' + (p.ctr_pct == null ? '—' : num(p.ctr_pct, 1) + '%') + '</td><td>' + n(p.aberturas) + '</td><td>' + n(p.inicios_efetivos) + '</td><td>' + (p.conversao_pct == null ? '—' : num(p.conversao_pct, 2) + '%') + '</td></tr>'; }).join('') || '<tr><td colspan="8">Sem dados ainda.</td></tr>') + '</tbody>';
+    $('t-score-exp').innerHTML = '<thead><tr><th class="esq">Jogo</th><th>Lugar exp.</th><th>Lugar atual</th><th>Nota exp.</th><th>Nota atual</th><th>Conv. × posição</th><th>Engaj.</th><th>Carga</th><th>Retorno</th><th>Aprov.</th></tr></thead><tbody>' +
+      (doAp(SC.experimental).map(function (e) { return '<tr><td><span style="color:' + cor(e.jogo) + '">●</span> ' + esc(nome(e.jogo)) + pouca(e) + '</td><td>' + n(e.lugar_experimental) + '</td><td>' + (e.lugar_atual == null ? '—' : n(e.lugar_atual)) + '</td><td>' + num(e.nota_experimental, 3) + '</td><td>' + num(e.nota_atual, 1) + '</td><td>' + num(e.conversao_vs_posicao, 2) + '</td><td>' + num(e.engajamento_pct, 1) + '%</td><td>' + num(e.carga_pct, 1) + '%</td><td>' + num(e.retorno_pct, 1) + '%</td><td>' + num(e.aprovacao_pct, 1) + '%</td></tr>'; }).join('') || '<tr><td colspan="10">Sem dados.</td></tr>') + '</tbody>';
+    var dias = [], porJogo = {};
+    (SC.historico || []).forEach(function (h) { if (dias.indexOf(h.dia) < 0) dias.push(h.dia); (porJogo[h.jogo] = porJogo[h.jogo] || {})[h.dia] = h.lugar; });
+    dias = dias.sort().slice(-14);
+    var ult = dias[dias.length - 1], jogos = Object.keys(porJogo).sort(function (a, b) { return (porJogo[a][ult] || 999) - (porJogo[b][ult] || 999); });
+    $('t-score-hist').innerHTML = '<thead><tr><th class="esq">Jogo</th>' + dias.map(function (d) { return '<th>' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (jogos.map(function (j) { return '<tr><td><span style="color:' + cor(j) + '">●</span> ' + esc(nome(j)) + '</td>' + dias.map(function (d) { return '<td>' + (porJogo[j][d] == null ? '—' : n(porJogo[j][d])) + '</td>'; }).join('') + '</tr>'; }).join('') || '<tr><td>Sem retratos ainda.</td></tr>') + '</tbody>';
   }
 
   fetch('/painel/jogos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (c) { Object.keys(c).forEach(function (k) { G[k] = Object.assign({}, G[k], c[k]); }); atualiza(); });
