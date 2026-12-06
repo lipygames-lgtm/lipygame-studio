@@ -60,6 +60,7 @@
     legion: { c1: '#0a0d2c', c2: '#2f6bff', icon: 'assets/media/legion/icone.webp' },
     hopa: { c1: '#0c2a1a', c2: '#ff9a3c', icon: 'assets/media/hopa/icone.webp' },
     villa: { c1: '#150f26', c2: '#ffb43a', icon: 'assets/media/villa/icone.webp' },
+    olc: { c1: '#120607', c2: '#e0262b', icon: 'assets/media/olc/icone.webp' },
     king: { c1: '#0d1630', c2: '#ff9a5a', icon: 'assets/media/king/icone.webp' },
     lipy: { c1: '#03050b', c2: '#12245a', icon: '' }
   };
@@ -914,7 +915,7 @@
   function idiomas() {
     // "/quiver" e "/quiver.html" são a mesma página no GitHub Pages
     var arquivo = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-    arquivo = /^(index|quiver|this-level-hates-you|nitrovenant|swarmoria|legiontide|hoparade|villadash|kingmoon|privacidade)$/.test(arquivo) ? arquivo + '.html' : 'index.html';
+    arquivo = /^(index|quiver|this-level-hates-you|nitrovenant|swarmoria|legiontide|hoparade|villadash|kingmoon|one-last-clown|privacidade)$/.test(arquivo) ? arquivo + '.html' : 'index.html';
     // caminhos a partir da raiz do site (BASE sobe das pastas de idioma até ela)
     // página inicial com endereço limpo (lipygame.com/ e lipygame.com/pt/); aberto direto do arquivo (file://) precisa do nome
     var pagina = arquivo === 'index.html' && location.protocol !== 'file:' ? '' : arquivo;

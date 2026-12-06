@@ -188,6 +188,15 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       <div class="bloco glass"><h3>Histórico da classificação</h3><p class="aj">Lugar de cada jogo, um retrato por dia (23:55).</p><div class="rolar"><table id="t-score-hist"></table></div></div>
     </div>
   </section>
+  <!-- LIPY COMMUNITY (06/12/2026): gameplays do YouTube nas páginas de jogo (servidor/gameplays.sql). Aprovar aqui =
+       aparece no site na PRÓXIMA publicação (tools/gameplays.cjs exportar roda no publicar.sh). Escondida até o banco responder. -->
+  <section aria-labelledby="t-gp-h" id="sec-gp" hidden>
+    <h2 class="pn__rotulo" id="t-gp-h">Gameplays · Lipy Community</h2>
+    <div class="bloco glass" style="margin-bottom:16px"><h3>Avaliação 30/60/90 dias (indicadores, não corte)</h3><div class="lista" id="gp-metricas"></div></div>
+    <div class="bloco glass"><h3>Vídeos</h3><p class="aj">Pendentes primeiro. Aprovar = entra na página do jogo na próxima publicação. Confira antes: criança identificável, palavrão pesado, golpe, jogo certo. Jogo e idioma corrigem a ligação automática. "Fundador" = selo de criador fundador (só criador externo).</p>
+      <div class="pn__ctrl" style="justify-content:flex-start;margin:0 0 10px"><button type="button" data-gpf="pendente" aria-pressed="true">Pendentes</button><button type="button" data-gpf="aprovado" aria-pressed="false">Aprovados</button><button type="button" data-gpf="outros" aria-pressed="false">Recusados/indisponíveis</button></div>
+      <div class="rolar"><table id="t-gp"></table></div></div>
+  </section>
 </main>
 
 <script>
@@ -273,6 +282,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       $('trava').hidden = true; $('painel').hidden = false;
       desenha(D);
       pedeScore();
+      pedeGp();
       marcaNoBanco();
       $('vivo').classList.remove('parado');
       $('vivo-txt').textContent = 'ao vivo · ' + new Date(D.gerado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -396,6 +406,54 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
     $('t-score-hist').innerHTML = '<thead><tr><th class="esq">Jogo</th>' + dias.map(function (d) { return '<th>' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (jogos.map(function (j) { return '<tr><td><span style="color:' + cor(j) + '">●</span> ' + esc(nome(j)) + '</td>' + dias.map(function (d) { return '<td>' + (porJogo[j][d] == null ? '—' : n(porJogo[j][d])) + '</td>'; }).join('') + '</tr>'; }).join('') || '<tr><td>Sem retratos ainda.</td></tr>') + '</tbody>';
   }
+
+  /* LIPY COMMUNITY (06/12/2026): public.painel_gameplays / painel_gameplay (mesma chave). Texto do YouTube só por esc(). */
+  var GP = null, gpF = 'pendente', gpT = 0;
+  function gpRpc(fn, corpo) { return fetch(API + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).then(function (r) { return r.ok ? r.json() : null; }); }
+  function pedeGp(forca) {
+    if (!chave || (!forca && Date.now() - gpT < 120000)) return;
+    gpT = Date.now();
+    gpRpc('painel_gameplays', { p_chave: chave }).then(function (j) { if (j && j.config) { GP = j; desenhaGp(); } }).catch(function () {});
+  }
+  document.querySelectorAll('[data-gpf]').forEach(function (b) { b.addEventListener('click', function () { gpF = b.getAttribute('data-gpf'); document.querySelectorAll('[data-gpf]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); if (GP) desenhaGp(); }); });
+  function desenhaGp() {
+    var m = GP.metricas, t = GP.metricas_total, base = GP.config.publicado_em ? new Date(GP.config.publicado_em + 'T12:00:00-03:00') : null;
+    var marco = function (d) { return base ? new Date(base.getTime() + d * 864e5).toLocaleDateString('pt-BR') : '—'; };
+    var linha = function (a, b) { return '<div><span>' + a + '</span><span>' + b + '</span></div>'; };
+    $('sec-gp').hidden = false;
+    $('gp-metricas').innerHTML = linha('No ar desde', base ? base.toLocaleDateString('pt-BR') + ' · 30 d: ' + marco(30) + ' · 60 d: ' + marco(60) + ' · 90 d: ' + marco(90) : '—') +
+      linha('Criadores externos ativos (≥1 aprovado)', n(t.criadores_ativos) + ' (enviaram: ' + n(t.criadores_enviaram) + ') · meta 30 d: 3 · 90 d: 8') +
+      linha('Gameplays aprovados', n(t.aprovados) + ' (externos ' + n(t.aprovados_externos) + ') · pendentes ' + n(t.pendentes) + (t.pendente_7d ? ' <span class="pill mau">' + n(t.pendente_7d) + ' há +7 dias</span>' : '') + ' · indisponíveis ' + n(t.indisponiveis)) +
+      linha('Jogadores via link de criador (30 dias)', n(m.jogadores_ref) + ' jogadores · ' + n(m.sessoes_ref) + ' sessões · jogou 30 s+ ' + pct(m.jogou30_ref, m.sessoes_ref) + ' · voltou outro dia ' + n(m.voltaram_ref)) +
+      (t.por_codigo || []).map(function (c) { return linha('&nbsp;&nbsp;código ' + esc(c.codigo || '—') + (c.apelido ? ' (' + esc(c.apelido) + ')' : ''), n(c.jogadores) + ' jogadores · ' + n(c.jogou30) + '/' + n(c.sessoes) + ' jogaram 30 s+'); }).join('');
+    var lista = GP.itens.filter(function (v) { return gpF === 'outros' ? (v.estado === 'recusado' || v.estado === 'indisponivel') : v.estado === gpF; });
+    var opJ = function (sel) { return '<option value="">— jogo —</option>' + Object.keys(G).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(nome(k)) + '</option>'; }).join(''); };
+    var opI = function (sel) { return '<option value="">—</option>' + ['en', 'pt', 'es', 'ar', 'hi', 'id', 'ja', 'zh'].map(function (k) { return '<option' + (k === sel ? ' selected' : '') + '>' + k + '</option>'; }).join(''); };
+    var bt = function (id, a, txt) { return '<button type="button" class="gp-bt" data-gpid="' + id + '" data-gpa="' + a + '">' + txt + '</button> '; };
+    $('t-gp').innerHTML = '<thead><tr><th class="esq">Vídeo</th><th class="esq">Quem enviou</th><th class="esq">Jogo · idioma</th><th class="esq">Ações</th></tr></thead><tbody>' +
+      (lista.map(function (v) {
+        return '<tr><td class="esq"><a href="https://www.youtube.com/watch?v=' + esc(v.video_id) + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + esc(v.video_id) + '/mqdefault.jpg" width="160" height="90" alt="" loading="lazy" style="border-radius:8px;display:block"></a><small>' + esc(v.titulo || v.video_id) + '</small></td>' +
+          '<td class="esq">' + (v.oficial ? '<span class="pill bom">canal oficial</span>' : esc(v.apelido || '?') + ' <span class="pill ' + (v.faixa === 'maior' ? 'bom' : 'mau') + '">' + esc(v.faixa || '?') + '</span>') + '<br><small>' + esc(v.canal || '') + '</small>' +
+          (v.denuncias ? '<br><span class="pill mau">' + n(v.denuncias) + ' denúncia(s): ' + esc((v.motivos || []).join(', ')) + '</span>' : '') + (v.motivo ? '<br><small>' + esc(v.motivo) + '</small>' : '') + '</td>' +
+          '<td class="esq"><select data-gpid="' + v.id + '" data-gpsel="jogo">' + opJ(v.jogo) + '</select> <select data-gpid="' + v.id + '" data-gpsel="idioma">' + opI(v.idioma) + '</select>' + (v.destaque ? '<br><span class="pill med">destaque</span>' : '') + (v.fundador ? ' <span class="pill med">fundador</span>' : '') + '</td>' +
+          '<td class="esq">' + (v.estado !== 'aprovado' ? bt(v.id, 'aprovar', 'Aprovar') : '') + (v.estado !== 'recusado' ? bt(v.id, 'recusar', 'Recusar') : '') +
+          bt(v.id, v.destaque ? 'tirar_destaque' : 'destaque', v.destaque ? 'Tirar destaque' : 'Destaque') + (v.oficial ? '' : bt(v.id, v.fundador ? 'tirar_fundador' : 'fundador', v.fundador ? 'Tirar fundador' : 'Fundador')) + bt(v.id, 'apagar', 'Apagar') + '</td></tr>';
+      }).join('') || '<tr><td colspan="4">Nada aqui.</td></tr>') + '</tbody>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-gpa]');
+    if (!b || !chave) return;
+    var a = b.getAttribute('data-gpa'), valor = null;
+    if (a === 'apagar' && !confirm('Apagar este vídeo da lista? (não mexe no YouTube)')) return;
+    if (a === 'recusar') { valor = prompt('Motivo (opcional, só para você):', ''); if (valor === null) return; }
+    b.disabled = true;
+    gpRpc('painel_gameplay', { p_chave: chave, p_id: +b.getAttribute('data-gpid'), p_acao: a, p_valor: valor }).then(function (j) { if (j && j.ok === false) alert(j.erro); pedeGp(true); });
+  });
+  document.addEventListener('change', function (ev) {
+    var s = ev.target.closest && ev.target.closest('[data-gpsel]');
+    if (!s || !chave) return;
+    gpRpc('painel_gameplay', { p_chave: chave, p_id: +s.getAttribute('data-gpid'), p_acao: s.getAttribute('data-gpsel'), p_valor: s.value }).then(function (j) { if (j && j.ok === false) alert(j.erro); pedeGp(true); });
+  });
 
   fetch('/painel/jogos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (c) { Object.keys(c).forEach(function (k) { G[k] = Object.assign({}, G[k], c[k]); }); atualiza(); });
 })();
