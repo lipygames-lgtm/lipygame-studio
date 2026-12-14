@@ -197,8 +197,16 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       <div class="pn__ctrl" style="justify-content:flex-start;margin:0 0 10px"><button type="button" data-gpf="pendente" aria-pressed="true">Pendentes</button><button type="button" data-gpf="aprovado" aria-pressed="false">Aprovados</button><button type="button" data-gpf="outros" aria-pressed="false">Recusados/indisponíveis</button></div>
       <div class="rolar"><table id="t-gp"></table></div></div>
   </section>
+
+  <section aria-labelledby="t-mk" id="sec-mk" hidden>
+    <h2 class="pn__rotulo" id="t-mk">MEGAKPOP · inteligência de dados</h2>
+    <div class="pn__ctrl" style="justify-content:flex-start;margin:0 0 12px"><button type="button" data-mkd="7" aria-pressed="false">7 dias</button><button type="button" data-mkd="14" aria-pressed="true">14 dias</button><button type="button" data-mkd="30" aria-pressed="false">30 dias</button><button type="button" data-mkd="90" aria-pressed="false">90 dias</button><span class="aj" id="mk-estado" style="margin-left:8px"></span></div>
+    <div id="mk-corpo"></div>
+  </section>
 </main>
 
+<script src="/painel/megakpop-regras.js?v=1"></script>
+<script src="/painel/megakpop.js?v=1"></script>
 <script>
 (function () {
   var API = 'https://ldpccejvvzqaocyhioju.supabase.co', ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxkcGNjZWp2dnpxYW9jeWhpb2p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNjc2ODIsImV4cCI6MjEwNTg0MzY4Mn0.Usf-hgs3rAxIiFCQx7MKW41NZUufOqIsxtFcpbussDo';
@@ -283,6 +291,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       desenha(D);
       pedeScore();
       pedeGp();
+      if (window.PainelMk) PainelMk.pede({ chave: chave, API: API, ANON: ANON });   // MEGAKPOP (site-estudio/painel/megakpop.js)
       marcaNoBanco();
       $('vivo').classList.remove('parado');
       $('vivo-txt').textContent = 'ao vivo · ' + new Date(D.gerado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
