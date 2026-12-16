@@ -188,6 +188,26 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       <div class="bloco glass"><h3>Histórico da classificação</h3><p class="aj">Lugar de cada jogo, um retrato por dia (23:55).</p><div class="rolar"><table id="t-score-hist"></table></div></div>
     </div>
   </section>
+  <!-- AVISOS NO NAVEGADOR (16/12/2026): public.painel_avisos (servidor/avisos-push.sql). Escondida até o banco responder. -->
+  <section aria-labelledby="t-av" id="sec-av" hidden>
+    <h2 class="pn__rotulo" id="t-av">Avisos no navegador (push)</h2>
+    <p class="aj" id="av-resumo"></p>
+    <div class="duas">
+      <div class="bloco glass"><h3>Inscritos por jogo</h3><p class="aj">Interesse = jogo seguido (códigos ou novidades). 1 aparelho pode seguir vários.</p><div class="rolar"><table id="t-av-ins"></table></div></div>
+      <div class="bloco glass"><h3>Envios por tipo e jogo</h3><p class="aj">Sem os envios de teste. Desligou = desligou em até 24 h depois do aviso.</p><div class="rolar"><table id="t-av-env"></table></div></div>
+    </div>
+    <div class="bloco glass" style="margin-top:22px"><h3>O que o motor aprendeu (por idioma)</h3><p class="aj">Só avisos com a janela de 48 h fechada. Média = recompensa (0 sem clique, 1 clique, 1,5 clique + jogou).</p><div class="rolar"><table id="t-av-motor"></table></div></div>
+  </section>
+  <!-- APP INSTALÁVEL + SEM INTERNET (16/12/2026): public.painel_app (servidor/app.sql). Escondida até o banco responder. -->
+  <section aria-labelledby="t-app" id="sec-app" hidden>
+    <h2 class="pn__rotulo" id="t-app">App instalável e modo sem internet (30 dias)</h2>
+    <p class="aj" id="app-resumo"></p>
+    <div class="duas">
+      <div class="bloco glass"><h3>Pedidos (organizador)</h3><p class="aj">instalar = convite do Android/Chrome · ios = pedido único do iPhone · avisos = botão de avisos · avisos_app = 1º acesso pelo app.</p><div class="rolar"><table id="t-app-ped"></table></div></div>
+      <div class="bloco glass"><h3>Jogos abertos sem internet</h3><p class="aj">Partidas que carregaram com o aparelho offline (jogo guardado depois da 1ª partida).</p><div class="rolar"><table id="t-app-off"></table></div></div>
+    </div>
+    <div class="bloco glass" style="margin-top:22px"><h3>Por dia</h3><div class="rolar"><table id="t-app-dia"></table></div></div>
+  </section>
   <!-- LIPY COMMUNITY (06/12/2026): gameplays do YouTube nas páginas de jogo (servidor/gameplays.sql). Aprovar aqui =
        aparece no site na PRÓXIMA publicação (tools/gameplays.cjs exportar roda no publicar.sh). Escondida até o banco responder. -->
   <section aria-labelledby="t-gp-h" id="sec-gp" hidden>
@@ -290,6 +310,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       $('trava').hidden = true; $('painel').hidden = false;
       desenha(D);
       pedeScore();
+      pedeAvisos(); pedeApp();
       pedeGp();
       if (window.PainelMk) PainelMk.pede({ chave: chave, API: API, ANON: ANON });   // MEGAKPOP (site-estudio/painel/megakpop.js)
       marcaNoBanco();
@@ -386,6 +407,48 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
 
   /* LIPY SCORE (Fase 1, 05/12/2026): public.painel_lipy_score (mesma chave). Muda no máximo de hora em hora: pede a cada 5 min. */
   var SC = null, scAp = 'todos', scT = 0;
+  /* AVISOS NO NAVEGADOR (16/12/2026): public.painel_avisos (mesma chave), a cada 5 min. */
+  var avT = 0;
+  function pedeAvisos() {
+    if (!chave || Date.now() - avT < 300000) return;
+    avT = Date.now();
+    fetch(API + '/rest/v1/rpc/painel_avisos', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.interesses) desenhaAvisos(j); }).catch(function () {});
+  }
+  /* APP INSTALÁVEL (16/12/2026): public.painel_app (mesma chave), a cada 5 min. */
+  var appT = 0;
+  function pedeApp() {
+    if (!chave || Date.now() - appT < 300000) return;
+    appT = Date.now();
+    fetch(API + '/rest/v1/rpc/painel_app', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave, p_dias: 30 }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.totais) desenhaApp(j); }).catch(function () {});
+  }
+  function desenhaApp(A) {
+    $('sec-app').hidden = false;
+    var T = A.totais || {}, pl = {};
+    (A.plataformas || []).forEach(function (x) { if (x.tipo === 'instalou') pl[x.plataforma || '?'] = x.n; });
+    $('app-resumo').textContent = n(T.instalou) + ' instalação(ões)' + (Object.keys(pl).length ? ' (' + Object.keys(pl).map(function (k) { return k + ' ' + n(pl[k]); }).join(', ') + ')' : '') +
+      ' · ' + n(T.abriu_app) + ' abertura(s) pelo app · ' + n(A.sessoes_app) + ' sessão(ões) de jogo no app (' + n(A.jogadores_app) + ' jogador(es)) · offline usado ' + n(T.offline) + ' vez(es) · ' + n(T.jogo_offline) + ' jogo(s) aberto(s) sem internet';
+    $('t-app-ped').innerHTML = '<thead><tr><th class="esq">Pedido</th><th>Mostrado</th><th>Aceito</th><th>Recusado</th><th>Aceite</th></tr></thead><tbody>' +
+      ((A.pedidos || []).map(function (x) { return '<tr><td>' + esc(x.pedido) + '</td><td>' + n(x.mostrado) + '</td><td>' + n(x.aceito) + '</td><td>' + n(x.recusado) + '</td><td>' + (x.mostrado ? (100 * (x.aceito || 0) / x.mostrado).toFixed(1).replace('.', ',') + '%' : '—') + '</td></tr>'; }).join('') || '<tr><td colspan="5">Nenhum pedido mostrado ainda.</td></tr>') + '</tbody>';
+    $('t-app-off').innerHTML = '<thead><tr><th class="esq">Jogo</th><th>Partidas offline</th></tr></thead><tbody>' +
+      ((A.jogos_offline || []).map(function (x) { return '<tr><td><span style="color:' + cor(x.jogo) + '">●</span> ' + esc(nome(x.jogo)) + '</td><td>' + n(x.n) + '</td></tr>'; }).join('') || '<tr><td colspan="2">Nenhum ainda.</td></tr>') + '</tbody>';
+    $('t-app-dia').innerHTML = '<thead><tr><th class="esq">Dia</th><th>Instalou</th><th>Abriu pelo app</th><th>Offline</th></tr></thead><tbody>' +
+      ((A.por_dia || []).slice().reverse().map(function (x) { return '<tr><td>' + esc(x.dia) + '</td><td>' + n(x.instalou) + '</td><td>' + n(x.abriu_app) + '</td><td>' + n(x.offline) + '</td></tr>'; }).join('') || '<tr><td colspan="4">Sem dados ainda.</td></tr>') + '</tbody>';
+  }
+  function desenhaAvisos(A) {
+    $('sec-av').hidden = false;
+    var des = {}; (A.desligados || []).forEach(function (d) { des[d.jogo + '|' + d.tipo] = d.n; });
+    var tot = (A.envios || []).reduce(function (a, e) { return [a[0] + e.enviados, a[1] + e.cliques]; }, [0, 0]);
+    $('av-resumo').textContent = n(A.aparelhos) + ' aparelho(s) inscrito(s) · ' + n(tot[0]) + ' aviso(s) enviado(s) · ' + n(tot[1]) + ' clique(s)' + (tot[0] ? ' (' + (100 * tot[1] / tot[0]).toFixed(1).replace('.', ',') + '%)' : '');
+    $('t-av-ins').innerHTML = '<thead><tr><th class="esq">Jogo</th><th>Segue</th><th>Inscritos</th><th>Desligaram</th></tr></thead><tbody>' +
+      ((A.interesses || []).map(function (i) { return '<tr><td><span style="color:' + cor(i.jogo) + '">●</span> ' + esc(nome(i.jogo)) + '</td><td>' + esc(i.tipo) + '</td><td>' + n(i.inscritos) + '</td><td>' + n(des[i.jogo + '|' + i.tipo]) + '</td></tr>'; }).join('') || '<tr><td colspan="4">Ninguém inscrito ainda.</td></tr>') + '</tbody>';
+    $('t-av-env').innerHTML = '<thead><tr><th class="esq">Tipo · jogo</th><th>Enviados</th><th>Cliques</th><th>CTR</th><th>Desligou</th><th>Na fila</th></tr></thead><tbody>' +
+      ((A.envios || []).map(function (e) { return '<tr><td>' + esc(e.tipo) + ' · ' + esc(nome(e.jogo)) + '</td><td>' + n(e.enviados) + '</td><td>' + n(e.cliques) + '</td><td>' + (e.enviados ? (100 * e.cliques / e.enviados).toFixed(1).replace('.', ',') + '%' : '—') + '</td><td>' + n(e.desligou) + '</td><td>' + n(e.na_fila) + '</td></tr>'; }).join('') || '<tr><td colspan="6">Nenhum aviso enviado ainda.</td></tr>') + '</tbody>';
+    var lista = function (xs, k) { return (xs || []).slice(0, 3).map(function (x) { return esc(x[k]) + ' ' + String(x.media).replace('.', ',') + ' (' + n(x.n) + ')'; }).join(' · ') || '—'; };
+    $('t-av-motor').innerHTML = '<thead><tr><th class="esq">Idioma</th><th>Fechados</th><th>Melhor hora</th><th class="esq">Estilos vencedores</th><th class="esq">Tipos vencedores</th></tr></thead><tbody>' +
+      ((A.motor || []).map(function (m) { return '<tr><td>' + esc(m.idioma) + '</td><td>' + n(m.fechados) + '</td><td>' + (m.melhor_hora == null ? '—' : m.melhor_hora + 'h') + '</td><td class="esq">' + lista(m.estilos, 'estilo') + '</td><td class="esq">' + lista(m.tipos, 'tipo') + '</td></tr>'; }).join('') || '<tr><td colspan="5">Ainda sem avisos com a janela fechada.</td></tr>') + '</tbody>';
+  }
   function pedeScore() {
     if (!chave || Date.now() - scT < 300000) return;
     scT = Date.now();
