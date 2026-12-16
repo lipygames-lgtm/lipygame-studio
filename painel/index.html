@@ -208,6 +208,19 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
     </div>
     <div class="bloco glass" style="margin-top:22px"><h3>Por dia</h3><div class="rolar"><table id="t-app-dia"></table></div></div>
   </section>
+  <!-- SITE VIVO (16/12/2026): public.painel_site_vivo (servidor/site-vivo.sql). Escondida até o banco responder. -->
+  <section aria-labelledby="t-vivo" id="sec-vivo" hidden>
+    <h2 class="pn__rotulo" id="t-vivo">Site vivo · destaque por horas jogadas e aprendizado</h2>
+    <p class="aj" id="vivo-estado"></p>
+    <div class="duas">
+      <div class="bloco glass"><h3>Destaque de cada segmento (banner e 1º do carrossel)</h3><p class="aj">Quem tem mais horas jogadas nas últimas 24 h (teto de 30 min por jogador, mínimo de jogadores distintos, sem aparelhos internos e robôs). Sem amostra nas 24 h, o global usa 7 dias e depois 14. Troca só com 15% de vantagem e 3 h desde a última.</p><div class="rolar"><table id="t-vivo-dest"></table></div></div>
+      <div class="bloco glass"><h3>Horas jogadas (global)</h3><p class="aj">Últimas 24 h e 7 dias. "abaixo do mínimo" = poucos jogadores distintos: não pode virar destaque.</p><div class="rolar"><table id="t-vivo-rank"></table></div></div>
+    </div>
+    <div class="duas" style="margin-top:22px">
+      <div class="bloco glass"><h3>O que o site aprendeu (28 dias)</h3><p class="aj">Só quem VOLTA (2ª visita em diante). Taxa = visitas que viraram partida de 60 s+. Ganho = pontos acima do grupo de controle (home padrão). "pouca amostra" = menos de 200 visitas: não concluir nada.</p><div class="rolar"><table id="t-vivo-exp"></table></div></div>
+      <div class="bloco glass"><h3>Trocas de destaque e variações desligadas</h3><p class="aj">Cada troca fica registrada. Variação que piora com significância se desliga sozinha.</p><div class="rolar"><table id="t-vivo-hist"></table></div></div>
+    </div>
+  </section>
   <!-- LIPY COMMUNITY (06/12/2026): gameplays do YouTube nas páginas de jogo (servidor/gameplays.sql). Aprovar aqui =
        aparece no site na PRÓXIMA publicação (tools/gameplays.cjs exportar roda no publicar.sh). Escondida até o banco responder. -->
   <section aria-labelledby="t-gp-h" id="sec-gp" hidden>
@@ -310,7 +323,7 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
       $('trava').hidden = true; $('painel').hidden = false;
       desenha(D);
       pedeScore();
-      pedeAvisos(); pedeApp();
+      pedeAvisos(); pedeApp(); pedeVivo();
       pedeGp();
       if (window.PainelMk) PainelMk.pede({ chave: chave, API: API, ANON: ANON });   // MEGAKPOP (site-estudio/painel/megakpop.js)
       marcaNoBanco();
@@ -448,6 +461,36 @@ th:first-child, td:first-child, th.esq, td.esq { text-align: left; font-family: 
     var lista = function (xs, k) { return (xs || []).slice(0, 3).map(function (x) { return esc(x[k]) + ' ' + String(x.media).replace('.', ',') + ' (' + n(x.n) + ')'; }).join(' · ') || '—'; };
     $('t-av-motor').innerHTML = '<thead><tr><th class="esq">Idioma</th><th>Fechados</th><th>Melhor hora</th><th class="esq">Estilos vencedores</th><th class="esq">Tipos vencedores</th></tr></thead><tbody>' +
       ((A.motor || []).map(function (m) { return '<tr><td>' + esc(m.idioma) + '</td><td>' + n(m.fechados) + '</td><td>' + (m.melhor_hora == null ? '—' : m.melhor_hora + 'h') + '</td><td class="esq">' + lista(m.estilos, 'estilo') + '</td><td class="esq">' + lista(m.tipos, 'tipo') + '</td></tr>'; }).join('') || '<tr><td colspan="5">Ainda sem avisos com a janela fechada.</td></tr>') + '</tbody>';
+  }
+  /* SITE VIVO (16/12/2026): public.painel_site_vivo (mesma chave), a cada 5 min. */
+  var vivoT = 0;
+  function pedeVivo() {
+    if (!chave || Date.now() - vivoT < 300000) return;
+    vivoT = Date.now();
+    fetch(API + '/rest/v1/rpc/painel_site_vivo', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chave: chave }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.config) desenhaVivo(j); }).catch(function () {});
+  }
+  function desenhaVivo(V) {
+    $('sec-vivo').hidden = false;
+    var c = V.config, num = function (v, casas) { return v == null ? '—' : (+v).toLocaleString('pt-BR', { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); };
+    var qd = function (d) { return d ? new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; };
+    var seg = function (x) { return x === 'global' ? 'todos (global)' : x.replace('l:', 'idioma ').replace('|a:', ' + ').replace('a:', 'aparelho '); };
+    var jan = { '24h': 'últimas 24 h', '7d': '7 dias (reserva)', '14d': '14 dias (reserva)' }, dim = { geral: 'site vivo inteiro', faixa1: '1ª faixa', banner: 'banner', cartoes: 'cartões por faixa' };
+    var jg = function (s) { return s ? '<span style="color:' + cor(s) + '">●</span> ' + esc(nome(s)) : '<span class="aj">(vale o global)</span>'; };
+    $('vivo-estado').textContent = 'Site vivo ' + (c.ligado ? 'LIGADO' : 'desligado') + ' · destaque por horas ' + (c.destaque_ligado ? 'ligado' : 'desligado') + (c.destaque_fixo ? ' (FIXADO em ' + c.destaque_fixo + ')' : '') +
+      ' · faixas pessoais ' + (c.pessoal_ligado ? 'ligadas' : 'desligadas') + ' · bandit ' + (c.bandit_ligado ? 'ligado' : 'desligado') + ' · desligamento automático ' + (c.autodesliga_ligado ? 'ligado' : 'desligado') +
+      ' · controle ' + c.controle_pct + '% · mínimo ' + c.min_jogadores + ' jogadores · ' + c.margem_pct + '% e ' + c.min_horas_troca + ' h entre trocas';
+    $('t-vivo-dest').innerHTML = '<thead><tr><th class="esq">Segmento</th><th class="esq">Destaque</th><th>Horas</th><th>Jogadores</th><th class="esq">Janela</th><th>24 h</th><th>7 dias</th><th>Última troca</th></tr></thead><tbody>' +
+      ((V.destaques || []).map(function (d) { return '<tr><td>' + esc(seg(d.segmento)) + '</td><td>' + jg(d.jogo) + '</td><td>' + num(d.pontos, 2) + '</td><td>' + n(d.jogadores) + '</td><td>' + esc(jan[d.janela] || d.janela || '—') + '</td><td>' + num(d.horas24, 2) + '</td><td>' + num(d.horas7, 2) + '</td><td>' + qd(d.desde) + '</td></tr>'; }).join('') || '<tr><td colspan="8">Nenhum destaque ainda: o site usa a regra antiga.</td></tr>') + '</tbody>';
+    $('t-vivo-rank').innerHTML = '<thead><tr><th class="esq">Jogo</th><th>Horas 24 h</th><th>Jogadores 24 h</th><th>Horas 7 d</th><th>Jogadores 7 d</th></tr></thead><tbody>' +
+      ((V.rank || []).filter(function (r) { return r.segmento === 'global'; }).map(function (r) { return '<tr><td>' + jg(r.jogo) + (r.elegivel ? '' : ' <span class="pill mau">abaixo do mínimo</span>') + '</td><td>' + num(r.horas24, 2) + '</td><td>' + n(r.jog24) + '</td><td>' + num(r.horas7, 2) + '</td><td>' + n(r.jog7) + '</td></tr>'; }).join('') || '<tr><td colspan="5">Sem sessões nos últimos 14 dias.</td></tr>') + '</tbody>';
+    var ctl = V.controle || {}, linhas = (V.bracos || []).filter(function (x) { return x.grupo === 'v'; });
+    $('t-vivo-exp').innerHTML = '<thead><tr><th class="esq">O quê</th><th class="esq">Variação</th><th>Visitas</th><th>Taxa</th><th>Ganho</th><th>z</th><th>Voltaram</th></tr></thead><tbody>' +
+      '<tr><td>controle</td><td>home padrão</td><td>' + n(ctl.visitas) + '</td><td>' + (ctl.taxa_pct == null ? '—' : num(ctl.taxa_pct, 1) + '%') + '</td><td>—</td><td>—</td><td>—</td></tr>' +
+      linhas.map(function (x) { var okA = x.amostra === 'ok'; return '<tr><td>' + esc(dim[x.dim] || x.dim) + '</td><td>' + esc(x.dim === 'geral' ? 'grupo vivo' : x.braco) + (okA ? '' : ' <span class="pill mau">pouca amostra</span>') + '</td><td>' + n(x.visitas) + '</td><td>' + (x.taxa_pct == null ? '—' : num(x.taxa_pct, 1) + '%') + '</td><td>' + (okA && x.ganho_pp != null ? (x.ganho_pp >= 0 ? '+' : '') + num(x.ganho_pp, 1) : '—') + '</td><td>' + (okA ? num(x.z, 2) : '—') + '</td><td>' + n(x.retornos) + '</td></tr>'; }).join('') + '</tbody>';
+    $('t-vivo-hist').innerHTML = '<thead><tr><th class="esq">Quando</th><th class="esq">O quê</th><th class="esq">Detalhe</th></tr></thead><tbody>' +
+      (V.desligadas || []).map(function (x) { return '<tr><td>' + qd(x.quando) + '</td><td><span class="pill mau">desligada</span> ' + esc((dim[x.dim] || x.dim) + ' = ' + x.braco) + '</td><td class="esq">' + n(x.partidas) + '/' + n(x.visitas) + ' contra ' + n(x.partidas_c) + '/' + n(x.visitas_c) + ' do controle · z ' + num(x.z, 2) + (x.religada ? ' · religada em ' + qd(x.religada) : '') + '</td></tr>'; }).join('') +
+      ((V.trocas || []).slice(0, 20).map(function (h) { return '<tr><td>' + qd(h.quando) + '</td><td>' + esc(seg(h.segmento)) + ': ' + esc(h.de ? nome(h.de) : '—') + ' → ' + esc(h.para ? nome(h.para) : '(global)') + '</td><td class="esq">' + num(h.pontos_de, 2) + ' h → ' + num(h.pontos_para, 2) + ' h · ' + esc(h.motivo || '') + '</td></tr>'; }).join('') || '<tr><td colspan="3">Nenhuma troca ainda.</td></tr>') + '</tbody>';
   }
   function pedeScore() {
     if (!chave || Date.now() - scT < 300000) return;

@@ -454,6 +454,10 @@ details.hh__idioma { position: relative; }
 .hr ul a { color: var(--txt-2); transition: color .2s; }
 .hr ul a:hover { color: var(--txt); }
 .hr__legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--txt-3); display: grid; gap: 6px; }
+/* SITE VIVO (16/12/2026): interruptor "Personalizar para mim" (o hub-vivo.js tira o hidden) */
+.hr__vivo-bt { min-height: 36px; margin-inline: 4px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.hr__vivo-bt[aria-pressed="true"] { border-color: var(--a1); color: #fff; }
+.hr__vivo a { text-decoration: underline; }
 
 /* ==========================================================================
    APARECER AO ROLAR (só com JS e sem movimento reduzido)
